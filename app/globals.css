@@ -1,9 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* ── Brand Colors ── */
+  /* ── Brand Colors (primary palette) ── */
+  --color-ink:      #141413;
+  --color-cream:    #E0DCD6;
+  --color-charcoal: #3E3E3D;
+  --color-blush:    #EADCD8;
+  --color-teal:     #374D55;
+  --color-paper:    #F7F7F7;
+
+  /* ── Legacy aliases (kept for backward compat) ── */
   --color-bone:  #EFEAE0;
-  --color-ink:   #141211;
   --color-stone: #8A8277;
   --color-sand:  #C9BFAE;
   --color-umber: #5C4A3A;
@@ -27,6 +34,11 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ── Semantic shorthand ── */
+:root {
+  --line: rgba(20, 20, 19, 0.14);
+}
+
 /* ── Base ── */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -39,7 +51,7 @@ html {
 }
 
 body {
-  background-color: var(--color-bone);
+  background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 300;

@@ -2,15 +2,10 @@ import type { Project } from '@/lib/types'
 
 export const projects: Project[] = [
   {
-    slug: 'whitefield-residence',
     title: 'The Whitefield Residence',
-    category: 'Residential',
     location: 'Bengaluru, Karnataka',
-    year: 2024,
     area: '4,200 sqft',
     status: 'Completed',
-    client: 'Private',
-    photographer: '[Placeholder — photography credit to be confirmed]',
     heroImage:
       'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1800&q=85&auto=format&fit=crop',
     heroImageAlt: 'Light-filled living room with warm stone palette',

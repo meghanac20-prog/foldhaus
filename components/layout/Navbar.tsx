@@ -3,20 +3,23 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 
-const navLinks = [
-  { label: 'Projects', href: '/projects' },
-  { label: 'About Us', href: '/studio' },
-  { label: 'Our Approach', href: '/approach' },
+const NAV_LINKS = [
+  { label: 'Projects',  href: '#projects'  },
+  { label: 'Approach',  href: '#approach'  },
+  { label: 'About',     href: '#about'     },
+  { label: 'Services',  href: '#services'  },
 ]
 
+const CTA_HREF = '#contact'
+
 export default function Navbar() {
+  const [open,     setOpen]     = useState(false)
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80)
+    const onScroll = () => setScrolled(window.scrollY > 24)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -24,20 +27,21 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 bg-[#F7F7F7] transition-shadow duration-300 ${
           scrolled
-            ? 'bg-[rgba(20,18,17,0.85)] backdrop-blur-md'
-            : 'bg-transparent'
+            ? 'shadow-[0_1px_0_0_rgba(20,20,19,0.18)]'
+            : 'border-b border-[rgba(20,20,19,0.12)]'
         }`}
-        initial={{ opacity: 0, y: -20 }}
+        initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="flex items-center justify-between px-8 md:px-12 py-6">
+        <div className="mx-auto max-w-[1440px] flex items-center justify-between px-8 md:px-14 py-[22px]">
+
           {/* Logo */}
           <Link
-            href="/"
-            aria-label="Foldhaus — home"
+            href="#hero"
+            aria-label="Foldhaus — back to top"
             className="shrink-0 opacity-90 hover:opacity-100 transition-opacity duration-300"
           >
             <Image
@@ -46,74 +50,72 @@ export default function Navbar() {
               width={512}
               height={120}
               priority
-              className="h-[clamp(24px,2.2vw,32px)] w-auto object-contain"
+              className="h-[clamp(25px,2.25vw,35px)] w-auto object-contain"
             />
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Primary navigation">
-            {navLinks.map(({ label, href }) => (
+          <nav className="hidden lg:flex items-center gap-10" aria-label="Primary navigation">
+            {NAV_LINKS.map(({ label, href }) => (
               <Link
-                key={href}
+                key={label}
                 href={href}
-                className="relative uppercase text-xs tracking-[0.15em] text-white/80 hover:text-white transition-colors duration-300 group"
+                className="relative text-[11px] tracking-[0.18em] uppercase text-[#3E3E3D] hover:text-[#141413] transition-colors duration-200 group"
               >
                 {label}
-                <span className="absolute -bottom-0.5 left-0 h-px w-full bg-white origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                <span className="absolute -bottom-0.5 left-0 h-px w-full bg-[#141413] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100" />
               </Link>
             ))}
 
             <Link
-              href="/contact"
-              className="uppercase text-xs tracking-wide bg-[#EFEAE0] text-[#141211] px-6 py-3 hover:bg-[#D8D3C7] transition-colors duration-300 ml-2"
+              href={CTA_HREF}
+              className="text-[11px] tracking-[0.18em] uppercase bg-[#141413] text-[#F7F7F7] px-5 py-2.5 hover:bg-[#374D55] transition-colors duration-300 ml-2"
             >
-              Book a Consultation
+              Start a Conversation
             </Link>
           </nav>
 
           {/* Mobile toggle */}
           <button
             className="lg:hidden flex flex-col gap-[5px] p-2 -mr-2"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen(v => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
-            <span className={`block h-px w-6 bg-white transition-all duration-300 origin-center ${open ? 'rotate-45 translate-y-[7px]' : ''}`} />
-            <span className={`block h-px w-6 bg-white transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
-            <span className={`block h-px w-6 bg-white transition-all duration-300 origin-center ${open ? '-rotate-45 -translate-y-[7px]' : ''}`} />
+            <span className={`block h-px w-6 bg-[#141413] transition-all duration-300 origin-center ${open ? 'rotate-45 translate-y-[7px]' : ''}`} />
+            <span className={`block h-px w-6 bg-[#141413] transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
+            <span className={`block h-px w-6 bg-[#141413] transition-all duration-300 origin-center ${open ? '-rotate-45 -translate-y-[7px]' : ''}`} />
           </button>
         </div>
       </motion.header>
 
-      {/* Mobile full-screen overlay */}
+      {/* Mobile overlay */}
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-40 bg-[#141211]/96 backdrop-blur-sm flex flex-col justify-center px-8"
+            className="fixed inset-0 z-40 bg-[#F7F7F7] flex flex-col justify-center px-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.22 }}
           >
             <nav className="flex flex-col gap-8">
-              {[...navLinks, { label: 'Book a Consultation', href: '/contact' }].map(
-                ({ label, href }, i) => (
-                  <motion.div
-                    key={href}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: i * 0.07, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              {[...NAV_LINKS, { label: 'Start a Conversation', href: CTA_HREF }].map(({ label, href }, i) => (
+                <motion.div
+                  key={label}
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: i * 0.055, duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <Link
+                    href={href}
+                    onClick={() => setOpen(false)}
+                    className="font-[family-name:var(--font-display)] text-3xl lowercase text-[#141413] hover:text-[#374D55] transition-colors duration-200"
                   >
-                    <Link
-                      href={href}
-                      onClick={() => setOpen(false)}
-                      className="font-[family-name:var(--font-display)] text-3xl lowercase text-[#EFEAE0] hover:text-[#C9BFAE] transition-colors duration-200"
-                    >
-                      {label.toLowerCase()}.
-                    </Link>
-                  </motion.div>
-                )
-              )}
+                    {label.toLowerCase()}.
+                  </Link>
+                </motion.div>
+              ))}
             </nav>
           </motion.div>
         )}

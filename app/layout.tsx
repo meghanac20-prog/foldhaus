@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     template: '%s — Foldhaus',
   },
   description:
-    'An architecture & interior design practice in Hyderabad, India. We translate aspiration into inhabited reality.',
+    'Foldhaus is a Hyderabad-based interior architecture and spatial design studio specialising in high-end residential, hospitality, and commercial environments. Concept-to-execution with a focus on spatial clarity, material precision, and build quality.',
   openGraph: {
     type: 'website',
     locale: 'en_IN',

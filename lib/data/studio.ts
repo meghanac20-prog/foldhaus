@@ -4,14 +4,14 @@ export const studioMeta = {
   founderName: 'Ar. Meghana Chowdary',
   founderTitle: 'Principal Architect & Founder',
   founderImage:
-    'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80&auto=format&fit=crop',
+    'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777207843/meg_fadiqb.webp',
   founderBio: [
-    'Meghana Chowdary founded Foldhaus with a single conviction: that good design is not a luxury but a right—and that the gap between what a client imagines and what they will actually live with is the most important problem an architect can solve.',
-    "A graduate of Manipal University's School of Architecture & Planning, Meghana has spent a decade working across residential, commercial, and hospitality typologies in South India. Her work is marked by material specificity, spatial restraint, and an insistence on the inhabitable over the spectacular.",
+    'Foldhaus is a Hyderabad-based interior architecture and spatial design studio specialising in high-end residential, hospitality, and commercial environments. The studio delivers concept-to-execution solutions with a strong focus on spatial clarity, material precision, and build quality—creating spaces that are both functionally efficient and visually enduring.',
+    "Meghana Chowdary founded Foldhaus after a decade working across residential, commercial, and hospitality typologies in South India. A graduate of Manipal University's School of Architecture & Planning, her work is marked by material specificity, spatial restraint, and an insistence on the inhabitable over the spectacular.",
     '[Placeholder — to be completed with Meghana]',
   ],
   philosophy:
-    'We do not design for portfolios. We design for the 7 a.m. light falling across a kitchen counter, for the sound that a floor makes underfoot, for the way a room holds grief and celebration in equal measure. Foldhaus translates aspiration into inhabited reality.',
+    'We deliver concept-to-execution solutions with a strong focus on spatial clarity, material precision, and build quality—creating spaces that are both functionally efficient and visually enduring.',
 }
 
 export const process = [
@@ -60,6 +60,6 @@ export const team: TeamMember[] = [
     role: 'Principal Architect & Founder',
     bio: 'Manipal University School of Architecture & Planning. 10+ years across South India.',
     image:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80&auto=format&fit=crop',
+      'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777207843/meg_fadiqb.webp',
   },
 ]
