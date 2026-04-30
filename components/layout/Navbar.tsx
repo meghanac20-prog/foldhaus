@@ -36,7 +36,8 @@ export default function Navbar() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="mx-auto max-w-[1440px] flex items-center justify-between px-8 md:px-14 py-[22px]">
+        {/* site-container keeps logo edge locked to the same grid as hero text */}
+        <div className="site-container flex items-center justify-between py-[22px]">
 
           {/* Logo */}
           <Link
@@ -60,7 +61,7 @@ export default function Navbar() {
               <Link
                 key={label}
                 href={href}
-                className="relative text-[11px] tracking-[0.18em] uppercase text-[#3E3E3D] hover:text-[#141413] transition-colors duration-200 group"
+                className="relative text-[11px] font-medium tracking-[0.18em] uppercase text-[#3E3E3D] hover:text-[#141413] transition-colors duration-200 group"
               >
                 {label}
                 <span className="absolute -bottom-0.5 left-0 h-px w-full bg-[#141413] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100" />
@@ -69,7 +70,7 @@ export default function Navbar() {
 
             <Link
               href={CTA_HREF}
-              className="text-[11px] tracking-[0.18em] uppercase bg-[#141413] text-[#F7F7F7] px-5 py-2.5 hover:bg-[#374D55] transition-colors duration-300 ml-2"
+              className="text-[11px] font-medium tracking-[0.18em] uppercase bg-[#141413] text-[#F7F7F7] px-5 py-2.5 hover:bg-[#374D55] transition-colors duration-300 ml-2"
             >
               Start a Conversation
             </Link>

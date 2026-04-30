@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 const year = new Date().getFullYear()
 
@@ -11,12 +12,13 @@ export default function Footer() {
 
           {/* Brand */}
           <div>
-            <div className="font-[family-name:var(--font-display)] text-[44px] leading-none tracking-[-0.02em]">
-              foldhaus<span className="text-[#EADCD8]">.</span>
-            </div>
-            <div className="text-[10px] tracking-[0.3em] uppercase text-[rgba(247,247,247,0.5)] mt-2">
-              Sculpting every corner.
-            </div>
+            <Image
+              src="/footer_logo.svg"
+              alt="Foldhaus"
+              width={400}
+              height={400}
+              className="h-56 w-56 object-contain"
+            />
             <p className="mt-8 text-[13px] leading-[1.7] text-[rgba(247,247,247,0.6)] max-w-[36ch]">
               Interior architecture and spatial design for high-end residential,
               hospitality, and commercial environments. Hyderabad, India.

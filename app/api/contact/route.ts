@@ -5,35 +5,26 @@ import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
 
 const schema = z.object({
-  name: z.string().min(2),
-  email: z.string().email(),
-  phone: z.string().optional(),
-  projectType: z.string().min(1),
-  budget: z.string().min(1),
-  city: z.string().min(2),
-  message: z.string().min(20),
-  _honey: z.string().max(0),
+  name:        z.string().min(2).max(100),
+  phone:       z.string().min(7).max(20),
+  requirement: z.string().max(2000).optional(),
+  _honey:      z.string().max(0),   // honeypot — must stay empty
 })
 
-/* Lazy-init Resend & Ratelimit so the module loads without env vars in dev */
-let resend: Resend | null = null
+// Lazy-init so module loads cleanly without env vars in dev
+let resend:    Resend    | null = null
 let ratelimit: Ratelimit | null = null
 
 function getResend() {
-  if (!resend && process.env.RESEND_API_KEY) {
+  if (!resend && process.env.RESEND_API_KEY)
     resend = new Resend(process.env.RESEND_API_KEY)
-  }
   return resend
 }
 
 function getRatelimit() {
-  if (
-    !ratelimit &&
-    process.env.UPSTASH_REDIS_REST_URL &&
-    process.env.UPSTASH_REDIS_REST_TOKEN
-  ) {
+  if (!ratelimit && process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN) {
     const redis = new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL,
+      url:   process.env.UPSTASH_REDIS_REST_URL,
       token: process.env.UPSTASH_REDIS_REST_TOKEN,
     })
     ratelimit = new Ratelimit({ redis, limiter: Ratelimit.slidingWindow(5, '1 h') })
@@ -42,49 +33,38 @@ function getRatelimit() {
 }
 
 export async function POST(req: NextRequest) {
-  /* Rate limit by IP */
+  // Rate limit by IP — 5 submissions per hour
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0] ?? 'anonymous'
   const rl = getRatelimit()
   if (rl) {
     const { success } = await rl.limit(ip)
-    if (!success) {
+    if (!success)
       return NextResponse.json({ error: 'Too many requests' }, { status: 429 })
-    }
   }
 
-  /* Parse & validate */
   let body: unknown
-  try {
-    body = await req.json()
-  } catch {
-    return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 })
-  }
+  try { body = await req.json() }
+  catch { return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 }) }
 
   const parsed = schema.safeParse(body)
-  if (!parsed.success) {
+  if (!parsed.success)
     return NextResponse.json({ error: 'Validation failed' }, { status: 422 })
-  }
 
-  const { name, email, phone, projectType, budget, city, message } = parsed.data
+  const { name, phone, requirement } = parsed.data
 
-  /* Send via Resend */
+  // Send via Resend — requires RESEND_API_KEY env var
+  // Ensure foldhaus.in is verified in your Resend dashboard, or
+  // use "onboarding@resend.dev" as `from` while testing
   const client = getResend()
   if (client) {
     await client.emails.send({
-      from: 'Foldhaus Website <noreply@foldhaus.in>',
-      to: process.env.CONTACT_FORM_TO ?? 'foldhausdesign@gmail.com',
-      replyTo: email,
-      subject: `New project enquiry — ${name} (${projectType}, ${city})`,
+      from:    'Foldhaus Website <noreply@foldhaus.in>',
+      to:      process.env.CONTACT_FORM_TO ?? 'foldhausdesign@gmail.com',
+      subject: 'New Lead — Foldhaus Website',
       text: [
         `Name: ${name}`,
-        `Email: ${email}`,
-        `Phone: ${phone ?? '—'}`,
-        `Project type: ${projectType}`,
-        `Budget: ${budget}`,
-        `City: ${city}`,
-        ``,
-        `Message:`,
-        message,
+        `Phone: ${phone}`,
+        `Requirement: ${requirement ?? '—'}`,
       ].join('\n'),
     })
   }

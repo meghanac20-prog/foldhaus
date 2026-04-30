@@ -33,13 +33,13 @@ export default function Philosophy() {
       className="bg-[#E0DCD6] py-[140px]"
       aria-label="Philosophy"
     >
-      <div className="mx-auto max-w-[1440px] px-8 md:px-14">
+      <div className="site-container">
 
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-14 mb-[72px]">
           <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D]">— Philosophy</div>
           <Reveal y={0}>
             <h2
-              className="font-[family-name:var(--font-display)] font-normal leading-[0.98] tracking-[-0.02em] text-[#141413]"
+              className="font-[family-name:var(--font-display)] font-medium leading-[0.98] tracking-[-0.02em] text-[#141413]"
               style={{ fontSize: 'clamp(36px, 5vw, 72px)' }}
             >
               Spaces shaped by{' '}

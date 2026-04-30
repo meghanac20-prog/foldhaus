@@ -6,15 +6,15 @@ import { motion, AnimatePresence } from 'motion/react'
 const testimonials = [
   {
     q: "They held the brief until it became exactly the home we hadn't yet learned to describe.",
-    by: 'Private client · The Whitefield Residence, Bengaluru',
+    by: 'Twin Courtyard House, Hyderabad',
   },
   {
     q: "Every joint, every shadow line, every threshold is considered. Foldhaus brought an architect's patience to what felt like an impossible brief.",
-    by: 'Director · Studio Onyx, Hyderabad',
+    by: 'Parkside Residence, Hyderabad',
   },
   {
     q: "The restraint is what you notice first — and then what you stop noticing entirely. It just feels right.",
-    by: 'Private client · Banjara Hills Penthouse, Hyderabad',
+    by: 'Urban Loft, Hyderabad',
   },
 ]
 

@@ -58,6 +58,9 @@ function ProjectItem({ project, index }: { project: Project; index: number }) {
         <p className="text-[11px] tracking-[0.16em] uppercase text-[#3E3E3D] mt-2">
           {project.location} · {project.year}
         </p>
+        <p className="text-[11px] tracking-[0.16em] uppercase text-[#3E3E3D] mt-0.5">
+          {project.area}
+        </p>
       </div>
 
       {/* Image viewer */}
@@ -190,7 +193,7 @@ export default function FeaturedProjects() {
       className="py-[120px] bg-[#F7F7F7]"
       aria-label="Projects"
     >
-      <div className="mx-auto max-w-[1440px] px-8 md:px-14">
+      <div className="site-container">
 
         {/* ── Header: left (label + heading) | right (description + macro nav) ── */}
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] items-start gap-16 mb-[72px]">
@@ -198,11 +201,11 @@ export default function FeaturedProjects() {
           {/* Left */}
           <div>
             <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D] mb-4">
-              — Selected Work
+              — Projects
             </div>
             <Reveal>
               <h2
-                className="font-[family-name:var(--font-display)] font-normal leading-[0.98] tracking-[-0.02em] text-[#141413] mt-4"
+                className="font-[family-name:var(--font-display)] font-medium leading-[0.98] tracking-[-0.02em] text-[#141413] mt-4"
                 style={{ fontSize: 'clamp(36px, 5vw, 72px)' }}
               >
                 1,79,675 sqft{' '}

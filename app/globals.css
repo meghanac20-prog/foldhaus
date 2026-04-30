@@ -59,6 +59,20 @@ body {
   min-height: 100dvh;
 }
 
+/* ── Layout container ──────────────────────────────────────────────────────
+   Single source of truth for horizontal rhythm.
+   max-width caps the reading column; padding scales smoothly via clamp so
+   the left edge of text and logo never jump at arbitrary breakpoints.
+   All sections that need constrained content should use .site-container.
+   ─────────────────────────────────────────────────────────────────────── */
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  /* 32px on narrow screens → 56px on wide, no hard breakpoint snap */
+  padding-inline: clamp(2rem, 5vw, 3.5rem);
+}
+
 /* ── Utility classes ── */
 .type-display {
   font-family: var(--font-display);

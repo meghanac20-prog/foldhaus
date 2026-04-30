@@ -8,29 +8,23 @@ import { motion } from 'framer-motion'
 type Slide = {
   src: string
   alt: string
-  label: string
-  caption: string
+  label?: string
+  caption?: string
 }
 
 // ─── Carousel Data ────────────────────────────────────────────────────────
 const SLIDES: Slide[] = [
   {
-    src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777203041/ChatGPT_Image_Apr_24_2026_08_16_44_PM_bbliuc.webp',
+    src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_1_1920x1080_baljek.webp',
     alt: 'A light-filled interior — Foldhaus',
-    label: 'Residential',
-    caption: 'Refined modern living',
   },
   {
-    src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777203041/ChatGPT_Image_Apr_24_2026_08_14_13_PM_fdc9o5.webp',
+    src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_2_1920x1080_r87pvk.webp',
     alt: 'A curated living space — Foldhaus',
-    label: 'Interior',
-    caption: 'Material precision & warmth',
   },
   {
-    src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777203039/ChatGPT_Image_Apr_24_2026_07_33_01_PM_zr7qlv.webp',
+    src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_1920x1080_bqtlap.webp',
     alt: 'A refined hospitality environment — Foldhaus',
-    label: 'Hospitality',
-    caption: 'Elevated spatial experience',
   },
 ]
 
@@ -95,19 +89,22 @@ export default function Hero() {
   const { display, cursorOn } = useTypewriter(WORDS)
   const [active, setActive] = useState(0)
 
-  // Stable carousel interval
   useEffect(() => {
     const interval = setInterval(() => {
       setActive(i => (i + 1) % SLIDES.length)
     }, SLIDE_MS)
-
     return () => clearInterval(interval)
   }, [])
 
   return (
     <section id="hero" className="bg-[#F7F7F7]" aria-label="Hero">
-      <div className="px-8 md:px-14 pt-[168px] pb-24">
 
+      {/* ── Text block ─────────────────────────────────────────────────────
+          site-container gives this the exact same left edge as the navbar
+          logo. pt clears the fixed navbar + breathing room. pb-10 pulls the
+          full-bleed image close — no dead air between headline and photo.
+          ─────────────────────────────────────────────────────────────────── */}
+      <div className="site-container pt-[168px] pb-10">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] items-start gap-16">
 
           {/* LEFT */}
@@ -130,7 +127,7 @@ export default function Hero() {
             >
               Sculpting every<br />
               <em className="text-[#4A6070]">
-                {display || '\u00A0'}
+                {display || ' '}
                 <span
                   aria-hidden
                   style={{
@@ -178,57 +175,64 @@ export default function Hero() {
             </div>
           </motion.div>
         </div>
-
-        {/* Carousel */}
-        <motion.div
-          className="mt-16 relative overflow-hidden bg-[#E0DCD6]"
-          style={{ height: 'clamp(400px, 42vw, 600px)' }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.9, delay: 0.65 }}
-        >
-          {SLIDES.map((slide, i) => (
-            <Image
-              key={slide.src}
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              priority={i === 0}
-              quality={90}
-              className="object-cover transition-opacity duration-700"
-              style={{ opacity: i === active ? 1 : 0 }}
-              sizes="100vw"
-            />
-          ))}
-
-          <div className="absolute bottom-0 left-0 right-0 h-14 flex items-center justify-between px-6 border-t border-white/15">
-            <span className="flex items-center gap-4 text-[10px] tracking-[0.2em] uppercase text-white/70">
-              <span className="font-[family-name:var(--font-display)] text-[13px]">
-                {SLIDES[active]?.label}
-              </span>
-              {SLIDES[active]?.caption}
-            </span>
-
-            <div className="flex items-center gap-3">
-              {SLIDES.map((_, i) => (
-                <button
-                  key={i}
-                  aria-label={`Go to slide ${i + 1}`}
-                  onClick={() => setActive(i)}
-                  className="block transition-all duration-300"
-                  style={{
-                    width: i === active ? '20px' : '6px',
-                    height: '2px',
-                    background: i === active
-                      ? 'rgba(255,255,255,0.9)'
-                      : 'rgba(255,255,255,0.4)',
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </motion.div>
       </div>
+
+      {/* ── Full-bleed carousel ────────────────────────────────────────────
+          Direct child of <section>, NOT inside site-container.
+          No padding — image spans true edge-to-edge at every viewport size.
+          sizes="100vw" is now accurate since there is no horizontal padding.
+          ─────────────────────────────────────────────────────────────────── */}
+      <motion.div
+        className="relative overflow-hidden bg-[#E0DCD6]"
+        style={{ height: 'clamp(400px, 42vw, 600px)' }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.9, delay: 0.65 }}
+      >
+        {SLIDES.map((slide, i) => (
+          <Image
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            fill
+            priority={i === 0}
+            quality={85}
+            className="object-cover transition-opacity duration-700"
+            style={{ opacity: i === active ? 1 : 0 }}
+            sizes="100vw"
+          />
+        ))}
+
+        <div className="absolute bottom-0 left-0 right-0 h-14 flex items-center justify-between px-6 border-t border-white/15">
+          <span className="flex items-center gap-4 text-[10px] tracking-[0.2em] uppercase text-white/70">
+            {SLIDES[active]?.label && (
+              <span className="font-[family-name:var(--font-display)] text-[13px]">
+                {SLIDES[active].label}
+              </span>
+            )}
+            {SLIDES[active]?.caption}
+          </span>
+
+          <div className="flex items-center gap-3">
+            {SLIDES.map((_, i) => (
+              <button
+                key={i}
+                aria-label={`Go to slide ${i + 1}`}
+                onClick={() => setActive(i)}
+                className="block transition-all duration-300"
+                style={{
+                  width: i === active ? '20px' : '6px',
+                  height: '2px',
+                  background: i === active
+                    ? 'rgba(255,255,255,0.9)'
+                    : 'rgba(255,255,255,0.4)',
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </motion.div>
+
     </section>
   )
 }
