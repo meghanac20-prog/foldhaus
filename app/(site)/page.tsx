@@ -10,7 +10,8 @@ import Testimonials from '@/components/sections/Testimonials'
 import Contact      from '@/components/sections/Contact'
 
 export const metadata: Metadata = {
-  title: 'Foldhaus — Sculpting Every Corner.',
+  // Title comes from the root layout's `title.default` — setting it here would
+  // run through the '%s — Foldhaus' template and repeat "Foldhaus".
   description:
     'Foldhaus is a Hyderabad-based interior architecture and spatial design studio specialising in high-end residential, hospitality, and commercial environments. Concept-to-execution with a focus on spatial clarity, material precision, and build quality.',
 }
