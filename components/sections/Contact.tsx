@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Reveal from '@/components/motion/Reveal'
+import { isValidPhone } from '@/lib/utils'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
 
@@ -25,7 +26,8 @@ export default function Contact() {
   const validate = () => {
     const errs: typeof errors = {}
     if (name.trim().length < 2)  errs.name  = 'Please enter your name'
-    if (phone.trim().length < 7) errs.phone = 'Please enter your phone number'
+    if (!phone.trim())              errs.phone = 'Please enter your phone number'
+    else if (!isValidPhone(phone))  errs.phone = 'Please enter a valid phone number'
     return errs
   }
 

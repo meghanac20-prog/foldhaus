@@ -3,10 +3,11 @@ import { z } from 'zod'
 import { Resend } from 'resend'
 import { Ratelimit } from '@upstash/ratelimit'
 import { Redis } from '@upstash/redis'
+import { isValidPhone } from '@/lib/utils'
 
 const schema = z.object({
   name:        z.string().min(2).max(100),
-  phone:       z.string().min(7).max(20),
+  phone:       z.string().trim().max(20).refine(isValidPhone),
   requirement: z.string().max(2000).optional(),
   _honey:      z.string().max(0),   // honeypot — must stay empty
 })
