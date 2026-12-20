@@ -2,8 +2,17 @@
 
 import { useState } from 'react'
 import Reveal from '@/components/motion/Reveal'
+import { isValidPhone } from '@/lib/utils'
 
 type Status = 'idle' | 'loading' | 'success' | 'error'
+
+// Enquiries are emailed via Web3Forms to the address this key was created for.
+// The key is public by design — it can only ever send to that one address.
+// To change the recipient, create a new key at web3forms.com and replace it here.
+const WEB3FORMS_ACCESS_KEY = '7c7601e9-3bc7-4f64-8b86-16e5bba594d2'
+
+// Fallback contact shown if sending fails
+const STUDIO_PHONE = '+916302216373'
 
 // Shared input class — base styles applied to all fields
 const inputBase = [
@@ -25,7 +34,8 @@ export default function Contact() {
   const validate = () => {
     const errs: typeof errors = {}
     if (name.trim().length < 2)  errs.name  = 'Please enter your name'
-    if (phone.trim().length < 7) errs.phone = 'Please enter your phone number'
+    if (!phone.trim())              errs.phone = 'Please enter your phone number'
+    else if (!isValidPhone(phone))  errs.phone = 'Please enter a valid phone number'
     return errs
   }
 
@@ -34,19 +44,43 @@ export default function Contact() {
     const errs = validate()
     if (Object.keys(errs).length) { setErrors(errs); return }
     setErrors({})
+
+    // Honeypot filled → it's a bot. Pretend it worked, send nothing.
+    if (honey) { setStatus('success'); return }
+
     setStatus('loading')
     try {
-      const res = await fetch('/api/contact', {
+      const res = await fetch('https://api.web3forms.com/submit', {
         method:  'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ name, phone, requirement, _honey: honey }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body:    JSON.stringify({
+          access_key:  WEB3FORMS_ACCESS_KEY,
+          subject:     'New Lead — Foldhaus Website',
+          from_name:   'Foldhaus Website',
+          Name:        name.trim(),
+          Phone:       phone.trim(),
+          Requirement: requirement.trim() || '—',
+        }),
       })
-      if (!res.ok) throw new Error()
+      const data = await res.json().catch(() => null)
+      // Only show success when Web3Forms confirms the email was sent
+      if (!res.ok || !data?.success) throw new Error(data?.message ?? `HTTP ${res.status}`)
       setStatus('success')
-    } catch {
+    } catch (err) {
+      console.error('Enquiry failed to send:', err)
       setStatus('error')
     }
   }
+
+  // Pre-filled WhatsApp message, offered if sending fails
+  const whatsappHref = `https://wa.me/${STUDIO_PHONE.replace(/\D/g, '')}?text=${encodeURIComponent(
+    [
+      "Hi Foldhaus, I'd like to book a consultation.",
+      name.trim()        && `Name: ${name.trim()}`,
+      phone.trim()       && `Phone: ${phone.trim()}`,
+      requirement.trim() && `Requirement: ${requirement.trim()}`,
+    ].filter(Boolean).join('\n'),
+  )}`
 
   return (
     <section id="contact" className="bg-[#374D55] py-[140px]" aria-label="Contact">
@@ -177,9 +211,27 @@ export default function Contact() {
 
                 {/* API error */}
                 {status === 'error' && (
-                  <p className="text-[12px] tracking-[0.06em] text-[#EADCD8]/75">
-                    Something went wrong. Please try again or email us directly.
-                  </p>
+                  <div role="alert" className="flex flex-col gap-3">
+                    <p className="text-[12px] tracking-[0.06em] text-[#EADCD8]/75">
+                      Something went wrong sending your enquiry. Please try again, or reach us directly:
+                    </p>
+                    <div className="flex gap-3">
+                      <a
+                        href={whatsappHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="h-11 px-5 flex items-center border border-white/30 rounded-[6px] text-[11px] font-medium tracking-[0.18em] uppercase text-[#F7F7F7] hover:bg-white/10 transition-colors duration-200"
+                      >
+                        WhatsApp us
+                      </a>
+                      <a
+                        href={`tel:${STUDIO_PHONE}`}
+                        className="h-11 px-5 flex items-center border border-white/30 rounded-[6px] text-[11px] font-medium tracking-[0.18em] uppercase text-[#F7F7F7] hover:bg-white/10 transition-colors duration-200"
+                      >
+                        Call us
+                      </a>
+                    </div>
+                  </div>
                 )}
 
                 {/* Submit */}
