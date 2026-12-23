@@ -105,7 +105,7 @@ export const projects: Project[] = [
 
   {
     slug: 'the-dental-clinic',
-    title: 'The Dental Clinic',
+    title: 'Dental Clinic',
     category: 'Healthcare',
     location: 'Sainikpuri, Hyderabad',
     area: '1,400 sq ft',
