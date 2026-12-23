@@ -17,14 +17,19 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     }
     requestAnimationFrame(raf)
 
-    // Handle in-page anchor links (#contact, #projects, …) ourselves so they
+    // Handle in-page anchor links (#contact, /#projects, …) ourselves so they
     // scroll every time — Next's <Link> ignores clicks when the hash is unchanged.
+    // "/#…" links are only handled on the home page; elsewhere Next navigates to "/".
     const onAnchorClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
 
-      const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"]')
-      const hash = anchor?.getAttribute('href')
-      if (!hash || hash === '#') return
+      const anchor = (e.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[href^="#"], a[href^="/#"]')
+      const href = anchor?.getAttribute('href')
+      if (!href) return
+      if (href.startsWith('/') && window.location.pathname !== '/') return
+
+      const hash = href.slice(href.indexOf('#'))
+      if (hash === '#') return
 
       const target = document.getElementById(decodeURIComponent(hash.slice(1)))
       if (!target) return

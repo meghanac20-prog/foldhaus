@@ -16,15 +16,15 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_1_1920x1080_baljek.webp',
-    alt: 'A light-filled interior — Foldhaus',
+    alt: 'A light-filled interior by Foldhaus',
   },
   {
     src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_2_1920x1080_r87pvk.webp',
-    alt: 'A curated living space — Foldhaus',
+    alt: 'A curated living space by Foldhaus',
   },
   {
     src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_1920x1080_bqtlap.webp',
-    alt: 'A refined hospitality environment — Foldhaus',
+    alt: 'A refined hospitality environment by Foldhaus',
   },
 ]
 

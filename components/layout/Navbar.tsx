@@ -5,14 +5,16 @@ import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 
+// "/#…" so the links also work from project pages; on the home page
+// SmoothScroll intercepts them and scrolls in place.
 const NAV_LINKS = [
-  { label: 'Projects',  href: '#projects'  },
-  { label: 'Approach',  href: '#approach'  },
-  { label: 'About',     href: '#about'     },
-  { label: 'Services',  href: '#services'  },
+  { label: 'Projects',  href: '/#projects'  },
+  { label: 'Approach',  href: '/#approach'  },
+  { label: 'About',     href: '/#about'     },
+  { label: 'Services',  href: '/#services'  },
 ]
 
-const CTA_HREF = '#contact'
+const CTA_HREF = '/#contact'
 
 export default function Navbar() {
   const [open,     setOpen]     = useState(false)
@@ -41,8 +43,8 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link
-            href="#hero"
-            aria-label="Foldhaus — back to top"
+            href="/#hero"
+            aria-label="Foldhaus, back to top"
             className="shrink-0 opacity-90 hover:opacity-100 transition-opacity duration-300"
           >
             <Image

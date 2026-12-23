@@ -76,25 +76,25 @@ const services = [
   {
     n:    '01',
     name: 'Architectural Solutions',
-    desc: 'Full-scope architectural delivery — spatial planning, concept design, working drawings, and on-site execution.',
+    desc: 'Full-scope architectural delivery, from spatial planning and concept design to working drawings and on-site execution.',
     Icon: IconArchitectural,
   },
   {
     n:    '02',
     name: 'Interior Solutions',
-    desc: 'End-to-end interior architecture — planning, design development, drawings, and execution.',
+    desc: 'End-to-end interior architecture, covering planning, design development, drawings, and execution.',
     Icon: IconInterior,
   },
   {
     n:    '03',
     name: 'Design Consultation',
-    desc: 'Strategic design without execution — spatial planning, design direction, drawings, and site input.',
+    desc: 'Strategic design without execution. Spatial planning, design direction, drawings, and site input.',
     Icon: IconConsultation,
   },
   {
     n:    '04',
     name: 'Renovation & Restoration',
-    desc: 'Sensitive upgrades to existing spaces — preserving proportion, light, and material integrity.',
+    desc: 'Sensitive upgrades to existing spaces that preserve proportion, light, and material integrity.',
     Icon: IconRenovation,
   },
   {
@@ -106,7 +106,7 @@ const services = [
   {
     n:    '06',
     name: 'Creative Direction',
-    desc: 'Brand-aligned spatial identity — materiality, typography, and wayfinding systems.',
+    desc: 'Brand-aligned spatial identity through materiality, typography, and wayfinding systems.',
     Icon: IconCreative,
   },
 ]
@@ -133,7 +133,7 @@ export default function Services() {
           <Reveal delay={0.1}>
             <p className="text-[15px] text-[#3E3E3D] leading-[1.7] max-w-[54ch] lg:pt-12">
               From spatial planning and architectural delivery through to bespoke furniture
-              and creative direction — every service is led from brief to completion with
+              and creative direction. Every service is led from brief to completion with
               precision and care.
             </p>
           </Reveal>

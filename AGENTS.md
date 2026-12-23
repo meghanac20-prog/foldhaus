@@ -2,15 +2,18 @@
 
 ## Architecture
 
-This is a **single-page website**. All content lives in `app/(site)/page.tsx`
-as a stack of section components. There are no sub-pages.
+This is a **single-page website** with one exception: project detail pages.
+All home-page content lives in `app/(site)/page.tsx` as a stack of section
+components. Each project in `lib/data/projects.ts` also gets its own page at
+`/projects/[slug]` (`app/(site)/projects/[slug]/page.tsx`).
 
 ## Rules
 
-### 1. Single-page only
-- Do NOT create new pages under `app/(site)/`
-- Do NOT add `<Link href="/some-page">` routing links
-- All navigation must use anchor links (`href="#section-id"`)
+### 1. Single-page only (except project pages)
+- Do NOT create new pages under `app/(site)/` other than `projects/[slug]`
+- The only routing links allowed are to `/projects/<slug>` (project tiles, "Next project")
+- Navigation to home-page sections uses anchor links written as `href="/#section-id"`,
+  so they work from project pages too. `SmoothScroll` intercepts them on the home page.
 
 ### 2. All new features = new sections
 - Every new content block must be a self-contained component in `components/sections/`
@@ -29,9 +32,9 @@ as a stack of section components. There are no sub-pages.
 9. `<Contact />`      — `#contact`
 
 ### 4. Navbar anchors
-- Navbar links: `#projects`, `#approach`, `#about`, `#services`
-- CTA: `#contact`
-- Logo: `#hero`
+- Navbar links: `/#projects`, `/#approach`, `/#about`, `/#services`
+- CTA: `/#contact`
+- Logo: `/#hero`
 - Edit in `components/layout/Navbar.tsx` — `NAV_LINKS` array
 
 ### 5. Spacing system (8px base)
@@ -62,6 +65,7 @@ components/
   sections/   ← all page sections (edit here)
   layout/     ← Navbar, Footer
   motion/     ← Reveal, SmoothScroll
+  project/    ← ProjectGallery (project-page gallery + full-screen viewer)
 lib/
   data/       ← projects.ts, studio.ts (edit content here)
   hooks/      ← useScrollTypewriter
@@ -69,6 +73,14 @@ lib/
 
 ### 8. Editing content
 - **Project images & text** → `lib/data/projects.ts`
+  - Home-page tile uses the first photo, `title`, `location`
+  - Project page: `what` / `why` / `how` (arrays of paragraphs) + all photos
+- **Project photos & videos** → one folder per project in `/photos` (not committed), named
+  `project N …` (matches `order: N`) or the project slug, then run `npm run photos`.
+  Photos become WebP, videos are compressed to 1280px MP4 with a poster frame (needs the
+  optional `ffmpeg-static` package). Output goes to `public/projects/<slug>/` and the list to
+  `lib/data/project-photos.json` (commit both). Cover = the project's `coverPhoto` file, or a
+  file with `cover` in its name; videos follow the cover. See `scripts/photos.mjs`.
 - **Studio/founder info** → `lib/data/studio.ts`
 - **Hero images** → `components/sections/Hero.tsx` → `SLIDES` array
 - **Testimonials** → `components/sections/Testimonials.tsx` → `testimonials` array

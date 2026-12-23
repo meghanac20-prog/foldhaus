@@ -32,9 +32,9 @@ export default function Footer() {
             </h4>
             <nav className="flex flex-col gap-0.5">
               {[
-                { label: 'About Us',            href: '#about'    },
-                { label: 'Our Approach',         href: '#approach' },
-                { label: 'Start a Conversation', href: '#contact'  },
+                { label: 'About Us',            href: '/#about'    },
+                { label: 'Our Approach',         href: '/#approach' },
+                { label: 'Start a Conversation', href: '/#contact'  },
               ].map(({ label, href }) => (
                 <Link
                   key={label}
@@ -54,9 +54,9 @@ export default function Footer() {
             </h4>
             <nav className="flex flex-col gap-0.5">
               {[
-                { label: 'Projects',    href: '#projects'  },
-                { label: 'Services',    href: '#services'  },
-                { label: 'Philosophy',  href: '#philosophy'},
+                { label: 'Projects',    href: '/#projects'  },
+                { label: 'Services',    href: '/#services'  },
+                { label: 'Philosophy',  href: '/#philosophy'},
               ].map(({ label, href }) => (
                 <Link
                   key={label}

@@ -1,170 +1,174 @@
 import type { Project } from '@/lib/types'
 
 // ─── Data ────────────────────────────────────────────────────────────────
+// Order here = order on the home page, and `order: N` matches the "project N"
+// photo folder. `why` and `how` are left out until the copy is ready; the
+// project page shows a placeholder for them meanwhile.
+//
+// Photos: put the project's folder in /photos and run `npm run photos`. The
+// result replaces `heroImage` / `gallery` below. Those two fields are only
+// used for projects that have no processed photos yet.
 export const projects: Project[] = [
   {
-    slug: 'muduganti-residence',
-    title: 'Muduganti Residence',
+    slug: 'manvith-reddy-residence',
+    title: 'Manvith Reddy Residence',
     category: 'Residential',
-    location: 'Janwada, Telangana',
-    year: 2025,
-    area: '1,800 sq ft',
-    status: 'Completed',
-    client: 'Private',
-    photographer: '[Placeholder — photography credit to be confirmed]',
-    heroImage:
-      'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550253/p1-1_ieg3yl.webp',
-    heroImageAlt: 'Muduganti Residence — Janwada',
+    location: 'Janwada, Hyderabad',
+    area: '18,000 sq ft built-up · 1 acre site',
     summary:
-      'A compact family home in Janwada designed around natural light and efficient spatial planning.',
-    narrative: [
-      'The brief called for a home that felt generous despite a modest footprint — achieved through a considered section and a palette that keeps every room connected to the outside.',
+      'An 18,000 sq ft family residence on a one-acre site in Janwada, Hyderabad, with a volleyball court, an outhouse and a party lawn.',
+    what: [
+      'A family residence in Janwada, Hyderabad, with 18,000 sq ft built up on a one-acre site.',
+      'A home for a family of seven, along with a volleyball court, an outhouse and a party lawn.',
     ],
-    gallery: [
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550253/p1-2_ds759v.webp',
-        alt: 'Bedroom with natural light',
-        layout: 'half-left',
-      },
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777552376/Untitled_design_o7ta58.webp',
-        alt: 'Kitchen with stone counters',
-        layout: 'half-right',
-      },
+    why: [
+      'The client, Mr Manvith Reddy, is a childhood friend. He came to me for help finding a good architecture studio to design his large home. At the time I was still working at a firm. After consulting a lot of architects in the city, he asked, “Why don’t you do it?”',
+      'It was a scary decision to take on the project, but there was real comfort in designing a close friend’s home and figuring things out together.',
+      'They wanted a simple layout. Nothing unusual, just very spacious rooms and plenty of natural light.',
+      'Then came the outhouse: the space where the client would spend a lot of time with his friends. We gave it hideout spots for noisy game nights, so they never disturb the main house.',
     ],
+    gallery: [],
     featured: true,
     order: 1,
   },
 
   {
-    slug: 'parkside-residence',
-    title: 'Parkside Residence',
-    category: 'Residential',
-    location: 'Hyderabad, Telangana',
-    year: 2023,
-    area: '3,200 sq ft',
-    status: 'Completed',
-    client: 'Private',
-    photographer: '[Placeholder — photography credit to be confirmed]',
-    heroImage:
-      'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550253/p2-1_e0zyju.webp',
-    heroImageAlt: 'Parkside Residence — Hyderabad',
-    summary:
-      'A mid-size urban residence that balances openness with privacy across three floors.',
-    narrative: [
-      'Materiality is anchored in warm tones — limestone, aged brass, and linen — that age gracefully with the family.',
+    slug: 'notch-marketing-office',
+    title: 'Notch Marketing Office',
+    category: 'Commercial',
+    location: 'Madhapur, Hyderabad',
+    area: '2,000 sq ft',
+    scope: 'Interior renovation',
+    coverPhoto: '3.jpeg',
+    summary: 'A 2,000 sq ft interior renovation of a marketing office in Madhapur, Hyderabad.',
+    what: [
+      'A 2,000 sq ft interior renovation of a marketing office in Madhapur, Hyderabad.',
+      'A chic office space for a team that is constantly expanding.',
     ],
-    gallery: [
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550253/p2-2_efht5q.webp',
-        alt: 'Minimal living space',
-        layout: 'half-left',
-      },
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550253/p2-3_kwdzvb.webp',
-        alt: 'Master bedroom',
-        layout: 'half-right',
-      },
-    ],
+    gallery: [],
     featured: true,
     order: 2,
   },
 
   {
-    slug: 'clarion-organic-store',
-    title: 'Clarion Organic Store',
+    slug: 'clarion-organic',
+    title: 'Clarion Organic',
     category: 'Commercial',
     location: 'Nellore, Andhra Pradesh',
-    year: 2026,
-    area: '1,700 sq ft',
-    status: 'Completed',
-    client: 'Clarion Organics',
-    photographer: '[Placeholder — photography credit to be confirmed]',
-    heroImage:
-      'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550253/p3-1_isy4rw.webp',
-    heroImageAlt: 'Clarion Organic Store — Nellore',
+    area: '3,500 sq ft',
+    coverPhoto: 'A7_08651-Edit.jpg',
     summary:
-      'A retail environment for an organic food brand built around raw material honesty and a tactile shopping experience.',
-    narrative: [
-      'Exposed natural finishes, warm timber shelving, and soft indirect lighting reinforce the brand values without resorting to ornament.',
+      'A 3,500 sq ft organic store and juice farm in Nellore selling produce grown on its own farm, the first of its kind in the city.',
+    what: [
+      'A 3,500 sq ft organic store and juice farm in Nellore, Andhra Pradesh.',
+      'The store sells produce grown on its own farm, the first of its kind in Nellore.',
     ],
-    gallery: [
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550254/p3-2_encrym.webp',
-        alt: 'Retail display area',
-        layout: 'half-left',
-      },
-    ],
+    gallery: [],
     featured: true,
     order: 3,
   },
 
   {
-    slug: 'urban-loft',
-    title: 'Urban Loft',
+    slug: 'ambati-residence',
+    title: "Ambati's Residence",
     category: 'Residential',
-    location: 'Hyderabad, Telangana',
-    year: 2024,
-    area: '2,200 sq ft',
-    status: 'Completed',
-    client: 'Private',
-    photographer: '[Placeholder — photography credit to be confirmed]',
-    heroImage:
-      'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550255/p4-1_haleen.webp',
-    heroImageAlt: 'Urban Loft — Hyderabad',
+    location: 'Srinagar Colony, Hyderabad',
+    area: '3,800 sq ft',
+    scope: 'Interior turnkey',
     summary:
-      'A single-level apartment converted into a loft-style home for a young couple, prioritising open living and bespoke storage.',
-    narrative: [
-      'Partition walls were removed to create a single flowing volume; joinery does the work of defining zones without breaking the space.',
+      'A 3,800 sq ft 4BHK flat in Srinagar Colony, Hyderabad, with contemporary interiors and a touch of Indian accents.',
+    what: [
+      'A 3,800 sq ft 4BHK flat in Srinagar Colony, Hyderabad, done as an interior turnkey project.',
+      'A home for a family of four that is contemporary, with a touch of Indian accents.',
     ],
-    gallery: [
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550254/p4-2_blinft.webp',
-        alt: 'Open living and dining',
-        layout: 'half-left',
-      },
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550254/p4-3_ntcrst.webp',
-        alt: 'Kitchen with island',
-        layout: 'half-right',
-      },
-    ],
+    gallery: [],
     featured: true,
     order: 4,
   },
 
   {
-    slug: 'twin-courtyard-house',
-    title: 'Twin Courtyard House',
-    category: 'Residential',
-    location: 'Hyderabad, Telangana',
-    year: 2022,
-    area: '6,500 sq ft',
-    status: 'Completed',
-    client: 'Private',
-    photographer: '[Placeholder — photography credit to be confirmed]',
-    heroImage:
-      'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550254/p5-1_j9b7nu.webp',
-    heroImageAlt: 'Twin Courtyard House — Hyderabad',
+    slug: 'gynaecology-gastro-clinic',
+    title: 'Gynaecology and Gastro Clinic',
+    category: 'Healthcare',
+    location: 'Kokapet, Hyderabad',
+    scope: 'Interior styling',
     summary:
-      'A large multigenerational home organised around two internal courtyards that bring light and air deep into the plan.',
-    narrative: [
-      'The two courtyards serve distinct roles — one social, one contemplative — allowing the house to support very different rhythms of daily life simultaneously.',
+      'Interior styling for a gynaecology and gastroenterology clinic run by a doctor couple in Kokapet, Hyderabad.',
+    what: [
+      'Interior styling for a gynaecology and gastroenterology clinic.',
+      'A clinic for a doctor couple.',
     ],
-    gallery: [
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550254/p5-2_ma5guo.webp',
-        alt: 'Courtyard garden',
-        layout: 'half-left',
-      },
-      {
-        src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777550255/p5-3_xhaunb.webp',
-        alt: 'Bedroom suite',
-        layout: 'half-right',
-      },
-    ],
+    gallery: [],
     featured: true,
     order: 5,
+  },
+
+  {
+    slug: 'the-dental-clinic',
+    title: 'The Dental Clinic',
+    category: 'Healthcare',
+    location: 'Sainikpuri, Hyderabad',
+    area: '1,400 sq ft',
+    scope: 'Interior turnkey',
+    summary: 'A 1,400 sq ft interior turnkey dental clinic in Sainikpuri, Hyderabad.',
+    what: [
+      'A 1,400 sq ft dental clinic in Sainikpuri, done as an interior turnkey project.',
+    ],
+    gallery: [],
+    featured: true,
+    order: 6,
+  },
+
+  {
+    slug: 'rajasekhar-home',
+    title: "Rajasekhar's Home",
+    category: 'Residential',
+    location: 'Ananthapur, Andhra Pradesh',
+    area: '1,500 sq ft',
+    scope: 'Interior turnkey',
+    summary: 'A 1,500 sq ft 3BHK flat in Ananthapur designed for a family of four.',
+    what: [
+      'A 1,500 sq ft 3BHK flat in Ananthapur, done as an interior turnkey project.',
+      'A flat for a family of four.',
+    ],
+    gallery: [],
+    featured: true,
+    order: 7,
+  },
+
+  {
+    slug: 'surya-residence',
+    title: "Surya's Residence",
+    category: 'Residential',
+    location: 'Manikonda, Hyderabad',
+    area: '1,800 sq ft',
+    scope: 'Interior turnkey',
+    summary:
+      'A 1,800 sq ft 3BHK flat in Manikonda, Hyderabad, for a young adult whose family visits occasionally.',
+    what: [
+      'A 1,800 sq ft 3BHK flat in Manikonda, done as an interior turnkey project.',
+      'A flat for a young adult, with family that visits occasionally.',
+    ],
+    gallery: [],
+    featured: true,
+    order: 8,
+  },
+
+  {
+    slug: 'ram-gade-residence',
+    title: "Ram Gade's Residence",
+    category: 'Residential',
+    location: 'BNR Hills, Hyderabad',
+    area: '2,000 sq ft',
+    scope: 'Interior turnkey',
+    summary: 'A 2,000 sq ft 3BHK flat in BNR Hills, Hyderabad, designed for an elderly couple.',
+    what: [
+      'A 2,000 sq ft 3BHK flat in BNR Hills, done as an interior turnkey project.',
+      'A flat for an elderly couple.',
+    ],
+    gallery: [],
+    featured: true,
+    order: 9,
   },
 ]
 
@@ -182,6 +186,9 @@ export function getAllProjects(): Project[] {
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)
 }
+
+// Photos: see lib/data/project-images.ts (getProjectImages / getCoverImage).
+// Kept out of this file because scripts/photos.mjs imports it directly with Node.
 
 export function getAdjacentProject(slug: string): Project | undefined {
   const sorted = getAllProjects()

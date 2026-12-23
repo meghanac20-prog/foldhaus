@@ -5,8 +5,8 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL('https://foldhaus.in'),
   title: {
-    default: 'Foldhaus — Sculpting Every Corner.',
-    template: '%s — Foldhaus',
+    default: 'Foldhaus | Sculpting Every Corner.',
+    template: '%s | Foldhaus',
   },
   description:
     'Foldhaus is a Hyderabad-based interior architecture and spatial design studio specialising in high-end residential, hospitality, and commercial environments. Concept-to-execution with a focus on spatial clarity, material precision, and build quality.',

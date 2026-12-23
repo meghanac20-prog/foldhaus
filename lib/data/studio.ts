@@ -6,10 +6,10 @@ export const studioMeta = {
   founderImage:
     'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777207843/meg_fadiqb.webp',
   founderBio: [
-    "Meghana Madupuru founded Foldhaus with a foundation shaped by a family legacy in design dating back to 2002. Having worked across a wide range of residential, commercial, and hospitality projects in South India, and with exposure to diverse architectural practices, she brings a well-rounded and intuitive approach to design. A graduate of Manipal University's School of Architecture & Planning, her work is informed by multidisciplinary experience across related design fields—allowing her to see projects holistically rather than in isolation. Her approach is rooted in clarity, restraint, and a deep focus on how spaces are actually lived in, prioritizing thoughtful planning, material honesty, and long-term usability over short-lived visual trends.",
+    "Meghana Madupuru founded Foldhaus with a foundation shaped by a family legacy in design dating back to 2002. Having worked across a wide range of residential, commercial, and hospitality projects in South India, and with exposure to diverse architectural practices, she brings a well-rounded and intuitive approach to design. A graduate of Manipal University's School of Architecture & Planning, her work is informed by multidisciplinary experience across related design fields, allowing her to see projects holistically rather than in isolation. Her approach is rooted in clarity, restraint, and a deep focus on how spaces are actually lived in, prioritizing thoughtful planning, material honesty, and long-term usability over short-lived visual trends.",
   ],
   philosophy:
-    'We deliver concept-to-execution solutions with a strong focus on spatial clarity, material precision, and build quality—creating spaces that are both functionally efficient and visually enduring.',
+    'We deliver concept-to-execution solutions with a strong focus on spatial clarity, material precision, and build quality, creating spaces that are both functionally efficient and visually enduring.',
 }
 
 export const process = [
@@ -17,7 +17,7 @@ export const process = [
     step: '01',
     title: 'Discover',
     description:
-      'We begin by listening — to the brief, the site, the light, and the life that will unfold inside. Site visits, client interviews, and precedent research.',
+      'We begin by listening to the brief, the site, the light, and the life that will unfold inside. Site visits, client interviews, and precedent research.',
   },
   {
     step: '02',

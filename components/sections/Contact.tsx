@@ -111,13 +111,13 @@ export default function Contact() {
                 <div>
                   <div className="text-[11px] tracking-[0.2em] uppercase text-[#EADCD8] mb-2">Studio</div>
                   <div className="text-sm text-white/70 leading-[1.7]">
-                    Hyderabad, Telangana<br />India — 500 034
+                    Hyderabad, Telangana<br />India - 500034
                   </div>
                 </div>
                 <div>
                   <div className="text-[11px] tracking-[0.2em] uppercase text-[#EADCD8] mb-2">Contact</div>
                   <div className="text-sm text-white/70 leading-[1.7]">
-                    foldhausdesign@gmail.com<br />+91 63022 16373<br />Mon — Sat, 10 — 18
+                    foldhausdesign@gmail.com<br />+91 63022 16373<br />Mon to Sat, 10am to 6pm
                   </div>
                 </div>
               </div>

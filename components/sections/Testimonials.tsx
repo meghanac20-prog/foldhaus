@@ -10,11 +10,11 @@ const testimonials = [
   },
   {
     q: "Every joint, every shadow line, every threshold is considered. Foldhaus brought an architect's patience to what felt like an impossible brief.",
-    by: 'Parkside Residence, Hyderabad',
+    by: "Ram Gade's Residence, Hyderabad",
   },
   {
-    q: "The restraint is what you notice first — and then what you stop noticing entirely. It just feels right.",
-    by: 'Urban Loft, Hyderabad',
+    q: "The restraint is what you notice first, and then what you stop noticing entirely. It just feels right.",
+    by: "Surya's Residence, Hyderabad",
   },
 ]
 
