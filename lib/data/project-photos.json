@@ -440,5 +440,27 @@
     {
       "src": "/projects/ram-gade-residence/03.webp"
     }
+  ],
+  "the-dental-clinic": [
+    {
+      "src": "/projects/the-dental-clinic/01.webp"
+    },
+    {
+      "type": "video",
+      "src": "/projects/the-dental-clinic/video-01.mp4",
+      "poster": "/projects/the-dental-clinic/video-01.webp"
+    },
+    {
+      "src": "/projects/the-dental-clinic/02.webp"
+    },
+    {
+      "src": "/projects/the-dental-clinic/03.webp"
+    },
+    {
+      "src": "/projects/the-dental-clinic/04.webp"
+    },
+    {
+      "src": "/projects/the-dental-clinic/05.webp"
+    }
   ]
 }

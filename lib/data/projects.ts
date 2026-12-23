@@ -110,6 +110,7 @@ export const projects: Project[] = [
     location: 'Sainikpuri, Hyderabad',
     area: '1,400 sq ft',
     scope: 'Interior turnkey',
+    coverPhoto: 'bc2c03aa-884d-47a7-af60-7cb45a69aeb3.jpg',
     summary: 'A 1,400 sq ft interior turnkey dental clinic in Sainikpuri, Hyderabad.',
     what: [
       'A 1,400 sq ft dental clinic in Sainikpuri, done as an interior turnkey project.',
