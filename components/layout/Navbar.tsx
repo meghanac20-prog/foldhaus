@@ -34,6 +34,7 @@ export default function Navbar() {
     const root = document.documentElement
     const prevOverflow = root.style.overflow
     root.style.overflow = 'hidden'
+    root.classList.add('menu-open') // hides the page behind (see globals.css)
     getLenis()?.stop()
 
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
@@ -44,6 +45,7 @@ export default function Navbar() {
 
     return () => {
       root.style.overflow = prevOverflow
+      root.classList.remove('menu-open')
       getLenis()?.start() // no-op if a menu link already restarted it
       window.removeEventListener('keydown', onKey)
       desktop.removeEventListener('change', onDesktop)

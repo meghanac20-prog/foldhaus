@@ -107,20 +107,8 @@ export default function Contact() {
                 1-on-1 consultation.
               </p>
 
-              <div className="mt-[40px] pt-[32px] lg:mt-14 lg:pt-8 border-t border-white/15 grid grid-cols-1 min-[480px]:grid-cols-2 gap-[28px] lg:gap-8">
-                <div>
-                  <div className="text-[11px] tracking-[0.2em] uppercase text-[#EADCD8] mb-2">Studio</div>
-                  <div className="text-sm text-white/70 leading-[1.7]">
-                    Hyderabad, Telangana<br />India - 500034
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[11px] tracking-[0.2em] uppercase text-[#EADCD8] mb-2">Contact</div>
-                  <div className="text-sm text-white/70 leading-[1.7]">
-                    foldhausdesign@gmail.com<br />+91 63022 16373<br />Mon to Sat, 10am to 6pm
-                  </div>
-                </div>
-              </div>
+              {/* Laptop: studio info sits under the heading */}
+              <StudioInfo className="hidden lg:grid lg:mt-14 lg:pt-8 lg:grid-cols-2 lg:gap-8" />
             </div>
           </Reveal>
 
@@ -246,10 +234,34 @@ export default function Contact() {
 
               </form>
             )}
+
+            {/* Phone: studio info goes below the form */}
+            <StudioInfo className="grid lg:hidden mt-[48px] pt-[32px] grid-cols-1 min-[480px]:grid-cols-2 gap-[28px]" />
           </Reveal>
 
         </div>
       </div>
     </section>
+  )
+}
+
+// Studio address + contact details. Rendered in two places (under the heading
+// on laptop, under the form on phone); only one is visible at a time.
+function StudioInfo({ className }: { className: string }) {
+  return (
+    <div className={`border-t border-white/15 ${className}`}>
+      <div>
+        <div className="text-[11px] tracking-[0.2em] uppercase text-[#EADCD8] mb-2">Studio</div>
+        <div className="text-sm text-white/70 leading-[1.7]">
+          Hyderabad, Telangana<br />India - 500034
+        </div>
+      </div>
+      <div>
+        <div className="text-[11px] tracking-[0.2em] uppercase text-[#EADCD8] mb-2">Contact</div>
+        <div className="text-sm text-white/70 leading-[1.7]">
+          foldhausdesign@gmail.com<br />+91 63022 16373<br />Mon to Sat, 10am to 6pm
+        </div>
+      </div>
+    </div>
   )
 }

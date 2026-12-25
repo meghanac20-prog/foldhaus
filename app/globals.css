@@ -64,6 +64,11 @@ body {
    "clip" rather than "hidden" so sticky elements keep working. */
 @media (max-width: 1023.98px) {
   html, body { overflow-x: clip; }
+
+  /* Mobile menu open: hide the page itself. iPhone Safari shows the page
+     under its floating bottom toolbar, where the menu can't reach. */
+  html.menu-open main,
+  html.menu-open footer { visibility: hidden; }
 }
 
 /* ── Layout container ──────────────────────────────────────────────────────
