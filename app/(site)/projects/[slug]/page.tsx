@@ -7,6 +7,7 @@ import { getCoverImage, getProjectImages } from '@/lib/data/project-images'
 import Reveal from '@/components/motion/Reveal'
 import ProjectGallery from '@/components/project/ProjectGallery'
 import PhotoPlaceholder from '@/components/project/PhotoPlaceholder'
+import ProjectProgress from '@/components/project/ProjectProgress'
 
 // Only the projects in lib/data/projects.ts exist; any other slug is a 404.
 export const dynamicParams = false
@@ -111,6 +112,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         {/* ── Signature: project name + location ── */}
         <Reveal>
           <header className="mt-[120px] lg:mt-[160px] flex flex-col items-center text-center">
+            {project.progress !== undefined && (
+              <div className="mb-[40px] w-full">
+                <ProjectProgress value={project.progress} />
+              </div>
+            )}
             <span aria-hidden className="block h-px w-[min(320px,70%)] bg-[#141413]" />
             <span aria-hidden className="mt-[8px] block h-px w-[min(220px,50%)] bg-[rgba(20,20,19,0.45)]" />
             <h1

@@ -30,6 +30,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 1,
+    progress: 78, // placeholder
   },
 
   {
@@ -48,6 +49,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 2,
+    progress: 92, // placeholder
   },
 
   {
@@ -66,6 +68,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 3,
+    progress: 64, // placeholder
   },
 
   {
@@ -84,6 +87,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 4,
+    progress: 85, // placeholder
   },
 
   {
@@ -101,6 +105,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 5,
+    progress: 100, // placeholder
   },
 
   {
@@ -118,6 +123,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 6,
+    progress: 41, // placeholder
   },
 
   {
@@ -135,6 +141,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 7,
+    progress: 57, // placeholder
   },
 
   {
@@ -153,6 +160,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 8,
+    progress: 88, // placeholder
   },
 
   {
@@ -170,6 +178,7 @@ export const projects: Project[] = [
     gallery: [],
     featured: true,
     order: 9,
+    progress: 73, // placeholder
   },
 ]
 

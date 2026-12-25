@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import type { GalleryImage } from '@/lib/types'
 import PhotoPlaceholder from './PhotoPlaceholder'
+import VideoPlayer from './VideoPlayer'
 
 const THUMBS = 5 // thumbnails under the main image; the last one shows "+N" when more exist
 
@@ -40,7 +41,7 @@ export default function ProjectGallery({ images, title }: { images: GalleryImage
           className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
           sizes="(max-width: 1024px) 100vw, 50vw"
         />
-        {main.type === 'video' && <PlayBadge large />}
+        {main.type === 'video' && <PlayBadge size="lg" />}
         <KindTag kind={main.kind} />
       </button>
 
@@ -97,13 +98,21 @@ function Still({
   return <Image src={src} alt={alt} fill priority={priority} quality={85} className={className} sizes={sizes} />
 }
 
-function PlayBadge({ large = false }: { large?: boolean }) {
+function PlayBadge({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
+  const dims = {
+    sm: ['h-[22px] w-[22px]', 'h-[7px] w-[7px]'],
+    md: ['h-[32px] w-[32px]', 'h-[9px] w-[9px]'],
+    lg: ['h-[64px] w-[64px]', 'h-[17px] w-[17px]'],
+  }[size]
   return (
     <span
       aria-hidden
-      className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border border-[rgba(247,247,247,0.6)] bg-[rgba(20,20,19,0.45)] text-[#F7F7F7] ${large ? 'h-16 w-16 text-[18px]' : 'h-8 w-8 text-[10px]'}`}
+      className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center rounded-full border border-[rgba(247,247,247,0.6)] bg-[rgba(20,20,19,0.45)] text-[#F7F7F7] ${dims[0]}`}
     >
-      <span className="translate-x-[1px]">▶</span>
+      {/* Drawn as SVG, not the ▶ character, which iPhones show as an emoji */}
+      <svg viewBox="0 0 10 10" fill="currentColor" className={`translate-x-[1px] ${dims[1]}`}>
+        <path d="M1.5 0.6v8.8L9.3 5z" />
+      </svg>
     </span>
   )
 }
@@ -140,17 +149,40 @@ function Lightbox({
     const prevOverflow = html.style.overflow
     html.style.overflow = 'hidden'
 
+    type FsDoc = Document & { webkitFullscreenElement?: Element | null; webkitExitFullscreen?: () => void }
+    const d = document as FsDoc
+    const inFullscreen = () => !!(d.fullscreenElement ?? d.webkitFullscreenElement)
+    // Some browsers leave full screen on Esc first and then still deliver the key to the page;
+    // remember when that happened so the same Esc press doesn't also close the viewer.
+    let leftFullscreenAt = 0
+    const onFsChange = () => { if (!inFullscreen()) leftFullscreenAt = Date.now() }
+    document.addEventListener('fullscreenchange', onFsChange)
+    document.addEventListener('webkitfullscreenchange', onFsChange)
+
     const onKey = (e: KeyboardEvent) => {
-      // Arrow keys on a focused video seek within it; don't also change slides
-      if (document.activeElement instanceof HTMLVideoElement && e.key !== 'Escape') return
-      if (e.key === 'Escape') onClose()
-      else if (e.key === 'ArrowLeft') prev()
+      if (e.key === 'Escape') {
+        // In full screen, Esc only leaves full screen
+        if (inFullscreen()) {
+          if (d.exitFullscreen) d.exitFullscreen().catch(() => {})
+          else d.webkitExitFullscreen?.()
+        } else if (Date.now() - leftFullscreenAt > 500) {
+          onClose()
+        }
+        return
+      }
+      // Arrow keys on a focused slider (video seek / volume) move the slider, not the slides
+      if (document.activeElement instanceof HTMLInputElement) return
+      // A full-screen video stays put; slide changes resume after leaving full screen
+      if (inFullscreen()) return
+      if (e.key === 'ArrowLeft') prev()
       else if (e.key === 'ArrowRight') next()
     }
     window.addEventListener('keydown', onKey)
 
     return () => {
       window.removeEventListener('keydown', onKey)
+      document.removeEventListener('fullscreenchange', onFsChange)
+      document.removeEventListener('webkitfullscreenchange', onFsChange)
       html.style.overflow = prevOverflow
       opener?.focus()
     }
@@ -168,8 +200,9 @@ function Lightbox({
       data-lenis-prevent
       className="fixed inset-0 z-[100] flex flex-col bg-[#141413] text-[#F7F7F7]"
       onTouchStart={e => {
-        // Swipes that start on a video belong to its controls (scrubbing), not to slide changes
-        touchX.current = e.target instanceof HTMLVideoElement ? null : e.touches[0].clientX
+        // Swipes that start on the video controls (scrubbing, volume) don't change slides
+        const onControls = e.target instanceof Element && e.target.closest('[data-no-swipe]')
+        touchX.current = onControls ? null : e.touches[0].clientX
       }}
       onTouchEnd={e => {
         if (touchX.current === null) return
@@ -179,7 +212,7 @@ function Lightbox({
       }}
     >
       {/* Top bar */}
-      <div className="flex items-center justify-between px-[20px] sm:px-[32px] py-[20px]">
+      <div className="flex items-center justify-between px-[20px] sm:px-[32px] py-[14px] sm:py-[16px]">
         <span className="text-[11px] tracking-[0.18em] uppercase tabular-nums text-[rgba(247,247,247,0.7)]">
           {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
         </span>
@@ -196,19 +229,7 @@ function Lightbox({
       {/* Image stage */}
       <div className="relative flex-1 min-h-0 mx-[16px] sm:mx-20">
         {img.type === 'video' && (
-          <div className="absolute inset-0 flex items-center justify-center">
-            <video
-              key={img.src}
-              src={img.src}
-              poster={img.poster}
-              controls
-              autoPlay
-              muted
-              playsInline
-              aria-label={img.alt}
-              className="max-h-full max-w-full"
-            />
-          </div>
+          <VideoPlayer key={img.src} src={img.src} poster={img.poster} label={img.alt} />
         )}
         {images.map((im, i) =>
           neighbours.has(i) && im.type !== 'video' ? (
@@ -236,7 +257,7 @@ function Lightbox({
       </div>
 
       {/* Caption */}
-      <div className="px-[20px] sm:px-[32px] py-[20px] min-h-[64px] flex items-center justify-center gap-[12px] text-center text-[13px] text-[rgba(247,247,247,0.75)]">
+      <div className="px-[20px] sm:px-[32px] pt-[12px] pb-[10px] min-h-[42px] flex items-center justify-center gap-[12px] text-center text-[12px] text-[rgba(247,247,247,0.75)]">
         {img.kind === 'render' && (
           <span className="border border-[rgba(247,247,247,0.4)] px-[8px] py-0.5 text-[10px] tracking-[0.18em] uppercase">
             Render
@@ -244,8 +265,109 @@ function Lightbox({
         )}
         <span>{img.caption ?? img.alt}</span>
       </div>
+
+      {/* Every item of the project, to jump straight to any of them */}
+      {count > 1 && <ThumbStrip images={images} index={index} onSelect={setIndex} />}
     </div>,
     document.body,
+  )
+}
+
+// ─── Thumbnail strip along the bottom of the viewer ───────────────────────────
+// Scrolls sideways by touch, mouse wheel / trackpad, or the arrow buttons, and keeps
+// the item being viewed centred.
+function ThumbStrip({
+  images, index, onSelect,
+}: {
+  images: GalleryImage[]; index: number; onSelect: (i: number) => void
+}) {
+  const stripRef = useRef<HTMLDivElement>(null)
+  const firstScroll = useRef(true)
+  const [edges, setEdges] = useState({ atStart: true, atEnd: true })
+
+  const updateEdges = useCallback(() => {
+    const s = stripRef.current
+    if (!s) return
+    const atStart = s.scrollLeft <= 1
+    const atEnd = s.scrollLeft + s.clientWidth >= s.scrollWidth - 1
+    setEdges(e => (e.atStart === atStart && e.atEnd === atEnd ? e : { atStart, atEnd }))
+  }, [])
+
+  // Re-check the ends whenever the strip changes size (also runs once on mount)
+  useEffect(() => {
+    const s = stripRef.current
+    if (!s) return
+    const ro = new ResizeObserver(updateEdges)
+    ro.observe(s)
+    return () => ro.disconnect()
+  }, [updateEdges])
+
+  // Keep the current item centred in the strip
+  useEffect(() => {
+    const s = stripRef.current
+    const thumb = s?.children[index] as HTMLElement | undefined
+    if (!s || !thumb) return
+    s.scrollTo({
+      left: thumb.offsetLeft - (s.clientWidth - thumb.offsetWidth) / 2,
+      behavior: firstScroll.current ? 'instant' : 'smooth',
+    })
+    firstScroll.current = false
+  }, [index])
+
+  const page = (dir: -1 | 1) => {
+    const s = stripRef.current
+    if (s) s.scrollBy({ left: dir * s.clientWidth * 0.8, behavior: 'smooth' })
+  }
+
+  return (
+    <div data-no-swipe className="flex items-center gap-[8px] px-[12px] sm:px-[32px] pb-[14px] sm:pb-[18px]">
+      <StripButton side="left" disabled={edges.atStart} onClick={() => page(-1)} />
+      <div className="flex min-w-0 flex-1 justify-center">
+        <div
+          ref={stripRef}
+          onScroll={updateEdges}
+          onWheel={e => {
+            // let an ordinary (vertical) mouse wheel scroll the strip sideways
+            const s = stripRef.current
+            if (s && Math.abs(e.deltaY) > Math.abs(e.deltaX)) s.scrollLeft += e.deltaY
+          }}
+          className="relative flex min-w-0 gap-[6px] sm:gap-[8px] overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {images.map((im, i) => (
+            <button
+              key={im.src}
+              type="button"
+              onClick={() => onSelect(i)}
+              aria-label={`Show item ${i + 1} of ${images.length}`}
+              aria-current={i === index ? 'true' : undefined}
+              className={`relative h-[52px] w-[52px] sm:h-[64px] sm:w-[64px] shrink-0 overflow-hidden bg-[#3E3E3D] transition-opacity duration-200 ${
+                i === index ? 'opacity-100' : 'opacity-45 hover:opacity-80'
+              }`}
+            >
+              <Still item={im} alt="" className="object-cover" sizes="64px" />
+              {im.type === 'video' && <PlayBadge size="sm" />}
+              {/* the active outline sits above the picture */}
+              {i === index && <span aria-hidden className="absolute inset-0 shadow-[inset_0_0_0_2px_#F7F7F7]" />}
+            </button>
+          ))}
+        </div>
+      </div>
+      <StripButton side="right" disabled={edges.atEnd} onClick={() => page(1)} />
+    </div>
+  )
+}
+
+function StripButton({ side, disabled, onClick }: { side: 'left' | 'right'; disabled: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={side === 'left' ? 'Scroll thumbnails left' : 'Scroll thumbnails right'}
+      className="hidden sm:flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full border border-[rgba(247,247,247,0.3)] text-[13px] text-[#F7F7F7] transition-opacity hover:bg-[rgba(247,247,247,0.12)] disabled:pointer-events-none disabled:opacity-25"
+    >
+      {side === 'left' ? '‹' : '›'}
+    </button>
   )
 }
 

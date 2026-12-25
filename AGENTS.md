@@ -75,6 +75,7 @@ lib/
 - **Project images & text** → `lib/data/projects.ts`
   - Home-page tile uses the first photo, `title`, `location`
   - Project page: `what` / `why` / `how` (arrays of paragraphs) + all photos
+  - Progress bar above the project name: `progress` (0–100); leave it out to hide the bar
 - **Project photos & videos** → one folder per project in `/photos` (not committed), named
   `project N …` (matches `order: N`) or the project slug, then run `npm run photos`.
   Photos become WebP, videos are compressed to 1280px MP4 with a poster frame (needs the

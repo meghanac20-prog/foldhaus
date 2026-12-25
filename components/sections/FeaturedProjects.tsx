@@ -43,12 +43,19 @@ function ProjectTile({ project }: { project: Project }) {
             {project.location}
           </p>
         </div>
-        <span
+        {/* Drawn as SVG, not the ↗ character, which iPhones show as an emoji */}
+        <svg
           aria-hidden
-          className="mt-1 text-[15px] text-[#3E3E3D] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#141413]"
+          viewBox="0 0 12 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="mt-[7px] h-[11px] w-[11px] shrink-0 text-[#3E3E3D] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#141413]"
         >
-          ↗
-        </span>
+          <path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8" />
+        </svg>
       </div>
     </Link>
   )

@@ -31,6 +31,8 @@ export interface Project {
   /** e.g. 'Interior turnkey', 'Interior renovation' */
   scope?: string
   status?: ProjectStatus
+  /** 0–100. Shown as the progress bar above the project name. Leave out to hide the bar. */
+  progress?: number
   client?: string
   photographer?: string
   /** File name (in the project's /photos folder) to use as the cover when running
