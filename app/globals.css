@@ -59,6 +59,13 @@ body {
   min-height: 100dvh;
 }
 
+/* Phones and tablets: never let a wide element push the page sideways
+   (iOS Safari otherwise lets you swipe into empty space on the right).
+   "clip" rather than "hidden" so sticky elements keep working. */
+@media (max-width: 1023.98px) {
+  html, body { overflow-x: clip; }
+}
+
 /* ── Layout container ──────────────────────────────────────────────────────
    Single source of truth for horizontal rhythm.
    max-width caps the reading column; padding scales smoothly via clamp so

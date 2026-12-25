@@ -22,9 +22,9 @@ export default function About() {
 
           <Reveal delay={0.12}>
             <div>
-              <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D] mb-6">— About</div>
+              <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D] mb-[20px] lg:mb-6">— About</div>
               <h2
-                className="font-[family-name:var(--font-display)] font-medium leading-[0.98] tracking-[-0.02em] text-[#141413] mb-7"
+                className="font-[family-name:var(--font-display)] font-medium leading-[0.98] tracking-[-0.02em] text-[#141413] mb-[28px] lg:mb-7"
                 style={{ fontSize: 'clamp(36px, 5vw, 72px)' }}
               >
                 One principal.{' '}

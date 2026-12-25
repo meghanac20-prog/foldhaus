@@ -150,7 +150,7 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.38 }}
           >
-            <p className="mt-8 lg:mt-0 text-[15px] text-[#3E3E3D] leading-[1.72]">
+            <p className="mt-[28px] lg:mt-0 text-[15px] text-[#3E3E3D] leading-[1.72]">
               <strong className="font-black">Foldhaus</strong> is a Hyderabad-based architecture and interior design studio
               specializing in high-end residential, hospitality, and commercial
               environments.

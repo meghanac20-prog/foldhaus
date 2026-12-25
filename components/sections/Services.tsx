@@ -144,7 +144,7 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.06} className="flex">
               <div
-                className="group flex flex-col w-full p-6 bg-white cursor-default
+                className="group flex flex-col w-full p-[28px] lg:p-6 bg-white cursor-default
                   rounded-[4px]
                   shadow-[0_1px_3px_rgba(20,20,19,0.06),0_4px_14px_rgba(20,20,19,0.07)]
                   hover:shadow-[0_6px_20px_rgba(20,20,19,0.12),0_16px_40px_rgba(20,20,19,0.10)]
@@ -152,7 +152,7 @@ export default function Services() {
                   transition-all duration-300 ease-out"
               >
                 {/* Icon + number */}
-                <div className="flex items-start justify-between mb-6">
+                <div className="flex items-start justify-between mb-[28px] lg:mb-6">
                   <span className="text-[#141413]/25 group-hover:text-[#374D55] transition-colors duration-300">
                     <s.Icon />
                   </span>

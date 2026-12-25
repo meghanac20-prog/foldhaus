@@ -32,7 +32,7 @@ export default function Testimonials() {
     <section className="py-[140px] px-[24px] md:px-14 bg-[#F7F7F7]" aria-label="Testimonials">
       <div className="mx-auto max-w-[1000px] text-center">
 
-        <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D] mb-7">
+        <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D] mb-[24px] lg:mb-7">
           — From clients
         </div>
 
@@ -65,7 +65,7 @@ export default function Testimonials() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="flex gap-2 justify-center mt-8">
+        <div className="flex gap-2 justify-center mt-[32px] lg:mt-8">
           {testimonials.map((_, k) => (
             <button
               key={k}

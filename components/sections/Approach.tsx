@@ -159,7 +159,7 @@ export default function Approach() {
                 {/* Step card */}
                 <Reveal delay={i * 0.08} className="flex-1">
                   <div className={`
-                    py-8 lg:py-0
+                    py-[36px] lg:py-0
                     lg:pr-6
                     ${i < steps.length - 1 ? 'border-b border-white/[0.08] lg:border-b-0' : ''}
                   `}>

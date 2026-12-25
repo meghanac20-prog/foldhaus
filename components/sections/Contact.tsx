@@ -17,7 +17,7 @@ const STUDIO_PHONE = '+916302216373'
 // Shared input class — base styles applied to all fields
 const inputBase = [
   'w-full bg-white/[0.06] border border-white/20',
-  'px-5 text-[15px] text-[#F7F7F7] placeholder:text-white/35',
+  'px-[18px] lg:px-5 text-[15px] text-[#F7F7F7] placeholder:text-white/35',
   'rounded-[6px] outline-none',
   'transition-colors duration-200',
   'focus:bg-white/[0.09] focus:border-white/50',
@@ -85,12 +85,12 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-[#374D55] py-[140px]" aria-label="Contact">
       <div className="site-container">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-[80px] items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-[56px] lg:gap-[80px] items-start">
 
           {/* ── Left — heading + studio info ── */}
           <Reveal>
             <div>
-              <div className="text-[11px] tracking-[0.22em] uppercase text-[#EADCD8] mb-7">
+              <div className="text-[11px] tracking-[0.22em] uppercase text-[#EADCD8] mb-[24px] lg:mb-7">
                 — Enquiries
               </div>
 
@@ -102,12 +102,12 @@ export default function Contact() {
                 <em className="italic text-[#EADCD8]">conversation.</em>
               </h2>
 
-              <p className="mt-8 text-[15px] text-white/60 leading-[1.72] max-w-[38ch]">
+              <p className="mt-[20px] lg:mt-8 text-[15px] text-white/60 leading-[1.72] max-w-[38ch]">
                 Drop in your details and our founder will reach out to you for a
                 1-on-1 consultation.
               </p>
 
-              <div className="mt-14 pt-8 border-t border-white/15 grid grid-cols-2 gap-8">
+              <div className="mt-[40px] pt-[32px] lg:mt-14 lg:pt-8 border-t border-white/15 grid grid-cols-1 min-[480px]:grid-cols-2 gap-[28px] lg:gap-8">
                 <div>
                   <div className="text-[11px] tracking-[0.2em] uppercase text-[#EADCD8] mb-2">Studio</div>
                   <div className="text-sm text-white/70 leading-[1.7]">
@@ -238,7 +238,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="mt-1 h-14 w-full bg-[#F7F7F7] text-[#141413] text-[11px] font-medium tracking-[0.22em] uppercase rounded-[6px] flex items-center justify-between px-7 hover:bg-[#EADCD8] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="mt-1 h-14 w-full bg-[#F7F7F7] text-[#141413] text-[11px] font-medium tracking-[0.22em] uppercase rounded-[6px] flex items-center justify-between px-[24px] lg:px-7 hover:bg-[#EADCD8] transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span>{status === 'loading' ? 'Sending…' : 'Book a consultation'}</span>
                   <span aria-hidden="true">→</span>
