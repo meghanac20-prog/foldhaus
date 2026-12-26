@@ -34,9 +34,8 @@ export default function ProjectProgress({ value }: { value: number }) {
         aria-valuenow={target}
         className="relative h-[12px] w-[min(420px,55vw)] overflow-hidden rounded-full border border-[rgba(20,20,19,0.22)]"
         style={{
-          // remaining work: fine diagonal hatching on the page colour
-          background:
-            'repeating-linear-gradient(-45deg, rgba(62,62,61,0.22) 0 1px, transparent 1px 5px), #F7F7F7',
+          // remaining work: plain page colour
+          background: '#F7F7F7',
         }}
       >
         <div

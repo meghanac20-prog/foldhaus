@@ -90,7 +90,7 @@ export default function FeaturedProjects() {
                 className="font-[family-name:var(--font-display)] font-medium leading-[0.98] tracking-[-0.02em] text-[#141413] mt-4"
                 style={{ fontSize: 'clamp(36px, 5vw, 72px)' }}
               >
-                1,79,675 sqft{' '}
+                62,060 sqft{' '}
                 <em className="italic text-[#374D55]">
                   <span className="relative inline-block">
                     <span aria-hidden className="invisible">{TYPED_WORD}</span>
