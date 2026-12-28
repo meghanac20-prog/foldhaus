@@ -5,7 +5,7 @@ import { animate, useInView, useReducedMotion } from 'motion/react'
 
 // Project progress bar.
 //  - Ongoing:   teal fill, light dots drifting left to right, a glow sweeping across.
-//  - Completed: (100) bronze fill, dots bobbing up and down, a glow breathing in place.
+//  - Completed: (100) flat sage-green fill, dots bobbing up and down.
 // Fills from 0 to `value` (and counts up) the first time it scrolls into view.
 export default function ProjectProgress({ value }: { value: number }) {
   const target = Math.max(0, Math.min(100, value))
@@ -52,7 +52,7 @@ export default function ProjectProgress({ value }: { value: number }) {
           style={{
             width: `${shown}%`,
             background: completed
-              ? 'linear-gradient(90deg, #6B4F38 0%, #8A6848 55%, #A58260 100%)'
+              ? '#6B8570'
               : 'linear-gradient(90deg, #2B3D44 0%, #374D55 55%, #4A6070 100%)',
           }}
         >
@@ -61,7 +61,6 @@ export default function ProjectProgress({ value }: { value: number }) {
               <span aria-hidden className="pp-dots pp-bob-a absolute inset-0" />
               <span aria-hidden className="pp-dots pp-bob-b absolute inset-0" />
               <span aria-hidden className="pp-dots pp-bob-c absolute inset-0" />
-              <span aria-hidden className="pp-breathe absolute inset-y-0 left-[20%] w-[60%]" />
             </>
           ) : (
             <>
@@ -108,18 +107,13 @@ export default function ProjectProgress({ value }: { value: number }) {
           background-size: 31px 100%;
           animation: pp-bob-soft 1.7s ease-in-out infinite alternate;
         }
-        .pp-breathe {
-          background: radial-gradient(ellipse at center, rgba(247,240,236,0.4) 0%, rgba(247,240,236,0) 70%);
-          animation: pp-breathe 2.4s ease-in-out infinite alternate;
-        }
         @keyframes pp-bob { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
         @keyframes pp-bob-soft { from { transform: translateY(2.4px); } to { transform: translateY(-2.4px); } }
-        @keyframes pp-breathe { from { opacity: 0.25; } to { opacity: 1; } }
         @keyframes pp-drift-a { from { background-position-x: 0; } to { background-position-x: 12px; } }
         @keyframes pp-drift-b { from { background-position-x: 0; } to { background-position-x: 31px; } }
         @keyframes pp-sweep { from { left: -28%; } to { left: 100%; } }
         @media (prefers-reduced-motion: reduce) {
-          .pp-dots, .pp-glow, .pp-breathe { animation: none; }
+          .pp-dots, .pp-glow { animation: none; }
           .pp-glow { display: none; }
         }
       `}</style>

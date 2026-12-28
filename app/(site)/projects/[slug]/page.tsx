@@ -32,7 +32,6 @@ export async function generateMetadata(
 
 // Shown until the real copy is added to the project in lib/data/projects.ts
 const WHY_PLACEHOLDER = ['Coming soon.']
-const HOW_PLACEHOLDER = ['Coming soon.']
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
@@ -78,6 +77,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 caption="Intent · Concept · Story"
                 paragraphs={project.why ?? WHY_PLACEHOLDER}
                 placeholder={!project.why}
+                descender
               />
             </div>
           </div>
@@ -85,9 +85,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <div className="order-3 lg:order-none lg:col-start-7 lg:col-span-6 lg:row-start-1">
             <Block
               heading="How"
-              caption="Approach · Challenges · Solutions"
-              paragraphs={project.how ?? HOW_PLACEHOLDER}
-              placeholder={!project.how}
+              caption="Approach · Layout · Design"
+              paragraphs={project.how ?? []}
             />
           </div>
 
@@ -173,9 +172,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 
 // ─── WHAT? / WHY? / HOW? block — large display heading as a graphic element ──
 function Block({
-  heading, caption, paragraphs, placeholder = false,
+  heading, caption, paragraphs, placeholder = false, descender = false,
 }: {
   heading: string; caption: string; paragraphs: string[]; placeholder?: boolean
+  descender?: boolean // heading has a letter hanging below the line (the y in Why)
 }) {
   return (
     <section>
@@ -188,19 +188,21 @@ function Block({
           <em className="italic text-[#374D55]">?</em>
         </h2>
       </Reveal>
-      <div className="mt-[16px] text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D]">{caption}</div>
-      <div className="mt-[24px] space-y-[16px] max-w-[46ch]">
-        {paragraphs.map((p, i) => (
-          <p
-            key={i}
-            className={placeholder
-              ? 'text-[14px] leading-[1.75] italic text-[rgba(62,62,61,0.55)]'
-              : 'text-[15px] leading-[1.75] text-[#3E3E3D]'}
-          >
-            {p}
-          </p>
-        ))}
-      </div>
+      <div className={`${descender ? 'mt-[clamp(28px,3.2vw,48px)]' : 'mt-[16px]'} text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D]`}>{caption}</div>
+      {paragraphs.length > 0 && (
+        <div className="mt-[24px] space-y-[16px] max-w-[46ch]">
+          {paragraphs.map((p, i) => (
+            <p
+              key={i}
+              className={placeholder
+                ? 'text-[14px] leading-[1.75] italic text-[rgba(62,62,61,0.55)]'
+                : 'text-[15px] leading-[1.75] text-[#3E3E3D]'}
+            >
+              {p}
+            </p>
+          ))}
+        </div>
+      )}
     </section>
   )
 }
