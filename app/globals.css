@@ -65,10 +65,14 @@ body {
 @media (max-width: 1023.98px) {
   html, body { overflow-x: clip; }
 
-  /* Mobile menu open: hide the page itself. iPhone Safari shows the page
-     under its floating bottom toolbar, where the menu can't reach. */
+  /* Mobile menu: the menu has no background of its own; the page fades out
+     behind it instead. iPhone Safari shows the page under its floating bottom
+     toolbar, where the menu can't reach, so this keeps the whole screen in sync.
+     Keep the duration equal to the menu's fade in Navbar.tsx.
+     (Not `visibility`: children with transition-all would lag behind.) */
+  main, footer { transition: opacity 0.22s ease-out; }
   html.menu-open main,
-  html.menu-open footer { visibility: hidden; }
+  html.menu-open footer { opacity: 0; }
 }
 
 /* ── Layout container ──────────────────────────────────────────────────────

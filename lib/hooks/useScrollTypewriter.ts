@@ -52,16 +52,39 @@ export function useScrollTypewriter(word: string, opts: Options = {}) {
     }, speed)
   }, [word, speed])
 
-  // IntersectionObserver — replay every time section enters view
+  // IntersectionObserver — replay every time the section enters view.
+  // Laptop: when `threshold` of the section is visible. Phones and tablets stack
+  // the content, so a section can be so tall that this share never fits on
+  // screen; there (and on any screen too short for it) watch the heading instead.
   useEffect(() => {
     const el = sectionRef.current
     if (!el) return
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) start() },
-      { threshold },
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
+    const heading = el.querySelector('h2')
+    let observer: IntersectionObserver | null = null
+    let watched: Element | null = null
+
+    const observe = () => {
+      const useHeading =
+        heading !== null &&
+        (window.matchMedia('(max-width: 1023.98px)').matches ||
+          el.offsetHeight * threshold > window.innerHeight)
+      const target = useHeading ? heading : el
+      if (target === watched) return // e.g. iOS toolbar resize: don't replay
+      watched = target
+      observer?.disconnect()
+      observer = new IntersectionObserver(
+        ([entry]) => { if (entry.isIntersecting) start() },
+        useHeading ? { threshold: 0.5, rootMargin: '0px 0px -10% 0px' } : { threshold },
+      )
+      observer.observe(target)
+    }
+
+    observe()
+    window.addEventListener('resize', observe)
+    return () => {
+      window.removeEventListener('resize', observe)
+      observer?.disconnect()
+    }
   }, [threshold, start])
 
   // hashchange — replay when user jumps to this section via nav
