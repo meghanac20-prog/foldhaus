@@ -66,10 +66,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         </nav>
 
         {/* ── Body: WHAT / WHY (left) · HOW + gallery + specs (right) ──
-            Mobile order: gallery first, then the text. */}
+            Mobile order: What, Why, How, gallery, specs. */}
         <div className="mt-12 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-x-12 gap-y-16 lg:gap-y-14">
 
-          <div className="order-2 lg:order-none lg:col-span-5 lg:row-start-1 lg:row-span-3 lg:self-start lg:sticky lg:top-[140px]">
+          <div className="order-1 lg:order-none lg:col-span-5 lg:row-start-1 lg:row-span-3 lg:self-start lg:sticky lg:top-[140px]">
             <Block heading="What" caption="Brief · Scope · Requirements" paragraphs={project.what} />
             <div className="mt-16 lg:mt-20">
               <Block
@@ -82,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             </div>
           </div>
 
-          <div className="order-3 lg:order-none lg:col-start-7 lg:col-span-6 lg:row-start-1">
+          <div className="order-2 lg:order-none lg:col-start-7 lg:col-span-6 lg:row-start-1">
             <Block
               heading="How"
               caption="Approach · Layout · Design"
@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             />
           </div>
 
-          <div className="order-1 lg:order-none lg:col-start-7 lg:col-span-6 lg:row-start-2">
+          <div className="order-3 max-lg:-mt-[32px] lg:order-none lg:col-start-7 lg:col-span-6 lg:row-start-2">
             <ProjectGallery images={images} title={project.title} />
           </div>
 
