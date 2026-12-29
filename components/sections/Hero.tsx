@@ -16,15 +16,15 @@ type Slide = {
 const SLIDES: Slide[] = [
   {
     src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_1_1920x1080_baljek.webp',
-    alt: 'A light-filled interior — Foldhaus',
+    alt: 'A light-filled interior by Foldhaus',
   },
   {
     src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_2_1920x1080_r87pvk.webp',
-    alt: 'A curated living space — Foldhaus',
+    alt: 'A curated living space by Foldhaus',
   },
   {
     src: 'https://res.cloudinary.com/dqzb9rz3v/image/upload/v1777547284/resized_1920x1080_bqtlap.webp',
-    alt: 'A refined hospitality environment — Foldhaus',
+    alt: 'A refined hospitality environment by Foldhaus',
   },
 ]
 
@@ -150,7 +150,7 @@ export default function Hero() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.7, delay: 0.38 }}
           >
-            <p className="mt-8 lg:mt-0 text-[15px] text-[#3E3E3D] leading-[1.72]">
+            <p className="mt-[28px] lg:mt-0 text-[15px] text-[#3E3E3D] leading-[1.72]">
               <strong className="font-black">Foldhaus</strong> is a Hyderabad-based architecture and interior design studio
               specializing in high-end residential, hospitality, and commercial
               environments.

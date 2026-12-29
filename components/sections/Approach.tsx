@@ -105,14 +105,14 @@ const steps = [
     num: '02',
     label: 'Draw',
     title: 'Spatial Study',
-    body: 'Plans, presentations, concept drawings, 3D and ideation — the space takes shape on paper first.',
+    body: 'Plans, presentations, concept drawings, 3D and ideation. The space takes shape on paper first.',
     Icon: IconDraw,
   },
   {
     num: '03',
     label: 'Detail',
     title: 'Drawings & Specs',
-    body: 'A full set of documents, details, and specifications — everything needed to begin execution.',
+    body: 'A full set of documents, details, and specifications, with everything needed to begin execution.',
     Icon: IconDetail,
   },
   {
@@ -126,7 +126,7 @@ const steps = [
     num: '05',
     label: 'Build',
     title: 'On Site',
-    body: 'Regular site visits to ensure execution quality, detail checks, and alignment — right through to handover.',
+    body: 'Regular site visits to ensure execution quality, detail checks, and alignment, right through to handover.',
     Icon: IconBuild,
   },
 ]
@@ -159,7 +159,7 @@ export default function Approach() {
                 {/* Step card */}
                 <Reveal delay={i * 0.08} className="flex-1">
                   <div className={`
-                    py-8 lg:py-0
+                    py-[36px] lg:py-0
                     lg:pr-6
                     ${i < steps.length - 1 ? 'border-b border-white/[0.08] lg:border-b-0' : ''}
                   `}>

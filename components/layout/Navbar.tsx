@@ -4,15 +4,18 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { getLenis } from '@/components/motion/SmoothScroll'
 
+// "/#…" so the links also work from project pages; on the home page
+// SmoothScroll intercepts them and scrolls in place.
 const NAV_LINKS = [
-  { label: 'Projects',  href: '#projects'  },
-  { label: 'Approach',  href: '#approach'  },
-  { label: 'About',     href: '#about'     },
-  { label: 'Services',  href: '#services'  },
+  { label: 'Projects',  href: '/#projects'  },
+  { label: 'Approach',  href: '/#approach'  },
+  { label: 'About',     href: '/#about'     },
+  { label: 'Services',  href: '/#services'  },
 ]
 
-const CTA_HREF = '#contact'
+const CTA_HREF = '/#contact'
 
 export default function Navbar() {
   const [open,     setOpen]     = useState(false)
@@ -23,6 +26,34 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // While the mobile menu is open: freeze the page behind it, close on Esc,
+  // and close if the screen grows to desktop width (where the menu is hidden).
+  useEffect(() => {
+    if (!open) return
+    const root = document.documentElement
+    const prevOverflow = root.style.overflow
+    root.style.overflow = 'hidden'
+    root.classList.add('menu-open') // fades out the page behind (see globals.css)
+    const page = document.querySelectorAll('main, footer')
+    page.forEach(el => el.setAttribute('inert', '')) // not focusable while faded out
+    getLenis()?.stop()
+
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const onDesktop = () => { if (desktop.matches) setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    desktop.addEventListener('change', onDesktop)
+
+    return () => {
+      root.style.overflow = prevOverflow
+      root.classList.remove('menu-open')
+      page.forEach(el => el.removeAttribute('inert'))
+      getLenis()?.start() // no-op if a menu link already restarted it
+      window.removeEventListener('keydown', onKey)
+      desktop.removeEventListener('change', onDesktop)
+    }
+  }, [open])
 
   return (
     <>
@@ -41,8 +72,8 @@ export default function Navbar() {
 
           {/* Logo */}
           <Link
-            href="#hero"
-            aria-label="Foldhaus — back to top"
+            href="/#hero"
+            aria-label="Foldhaus, back to top"
             className="shrink-0 opacity-90 hover:opacity-100 transition-opacity duration-300"
           >
             <Image
@@ -82,6 +113,7 @@ export default function Navbar() {
             onClick={() => setOpen(v => !v)}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
             <span className={`block h-px w-6 bg-[#141413] transition-all duration-300 origin-center ${open ? 'rotate-45 translate-y-[7px]' : ''}`} />
             <span className={`block h-px w-6 bg-[#141413] transition-all duration-300 ${open ? 'opacity-0' : ''}`} />
@@ -93,14 +125,18 @@ export default function Navbar() {
       {/* Mobile overlay */}
       <AnimatePresence>
         {open && (
+          // No background: the page itself fades out behind it (globals.css).
+          // Scrolls itself on very short screens.
           <motion.div
-            className="fixed inset-0 z-40 bg-[#F7F7F7] flex flex-col justify-center px-8"
+            id="mobile-menu"
+            data-lenis-prevent
+            className="lg:hidden fixed inset-x-0 top-0 z-40 h-[100lvh] overflow-y-auto overscroll-contain flex flex-col px-[32px] pt-[110px] pb-[calc(48px+env(safe-area-inset-bottom))]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
           >
-            <nav className="flex flex-col gap-8">
+            <nav className="my-auto flex flex-col gap-[28px]" aria-label="Mobile navigation">
               {[...NAV_LINKS, { label: 'Start a Conversation', href: CTA_HREF }].map(({ label, href }, i) => (
                 <motion.div
                   key={label}

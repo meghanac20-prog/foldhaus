@@ -9,12 +9,12 @@ const testimonials = [
     by: 'Twin Courtyard House, Hyderabad',
   },
   {
-    q: "Every joint, every shadow line, every threshold is considered. Foldhaus brought an architect's patience to what felt like an impossible brief.",
-    by: 'Parkside Residence, Hyderabad',
+    q: "Thank you so much Meghana, for the amazing work on our interiors. Every corner looks so thoughtful and cohesive. It's even better than we imagined. Truly grateful for your creativity and effort!",
+    by: "Ram Gade's Residence, BNR Hills",
   },
   {
-    q: "The restraint is what you notice first — and then what you stop noticing entirely. It just feels right.",
-    by: 'Urban Loft, Hyderabad',
+    q: "The restraint is what you notice first, and then what you stop noticing entirely. It just feels right.",
+    by: "Surya's Residence, Hyderabad",
   },
 ]
 
@@ -29,10 +29,10 @@ export default function Testimonials() {
   const current = testimonials[i]
 
   return (
-    <section className="py-[140px] px-8 md:px-14 bg-[#F7F7F7]" aria-label="Testimonials">
+    <section className="py-[140px] px-[24px] md:px-14 bg-[#F7F7F7]" aria-label="Testimonials">
       <div className="mx-auto max-w-[1000px] text-center">
 
-        <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D] mb-7">
+        <div className="text-[11px] tracking-[0.22em] uppercase text-[#3E3E3D] mb-[24px] lg:mb-7">
           — From clients
         </div>
 
@@ -65,7 +65,7 @@ export default function Testimonials() {
           </motion.div>
         </AnimatePresence>
 
-        <div className="flex gap-2 justify-center mt-8">
+        <div className="flex gap-2 justify-center mt-[32px] lg:mt-8">
           {testimonials.map((_, k) => (
             <button
               key={k}

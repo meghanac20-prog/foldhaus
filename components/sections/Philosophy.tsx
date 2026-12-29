@@ -7,7 +7,7 @@ const pillars = [
   {
     n: '01',
     title: 'Material honesty',
-    body: 'We work with materials the way they are — left legible, allowed to age, never dressed up to mimic something else.',
+    body: 'We work with materials the way they are. Left legible, allowed to age, never dressed up to mimic something else.',
   },
   {
     n: '02',

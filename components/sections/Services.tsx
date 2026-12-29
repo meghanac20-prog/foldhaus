@@ -76,25 +76,25 @@ const services = [
   {
     n:    '01',
     name: 'Architectural Solutions',
-    desc: 'Full-scope architectural delivery — spatial planning, concept design, working drawings, and on-site execution.',
+    desc: 'Full-scope architectural delivery, from spatial planning and concept design to working drawings and on-site execution.',
     Icon: IconArchitectural,
   },
   {
     n:    '02',
     name: 'Interior Solutions',
-    desc: 'End-to-end interior architecture — planning, design development, drawings, and execution.',
+    desc: 'End-to-end interior architecture, covering planning, design development, drawings, and execution.',
     Icon: IconInterior,
   },
   {
     n:    '03',
     name: 'Design Consultation',
-    desc: 'Strategic design without execution — spatial planning, design direction, drawings, and site input.',
+    desc: 'Strategic design without execution. Spatial planning, design direction, drawings, and site input.',
     Icon: IconConsultation,
   },
   {
     n:    '04',
     name: 'Renovation & Restoration',
-    desc: 'Sensitive upgrades to existing spaces — preserving proportion, light, and material integrity.',
+    desc: 'Sensitive upgrades to existing spaces that preserve proportion, light, and material integrity.',
     Icon: IconRenovation,
   },
   {
@@ -106,7 +106,7 @@ const services = [
   {
     n:    '06',
     name: 'Creative Direction',
-    desc: 'Brand-aligned spatial identity — materiality, typography, and wayfinding systems.',
+    desc: 'Brand-aligned spatial identity through materiality, typography, and wayfinding systems.',
     Icon: IconCreative,
   },
 ]
@@ -133,7 +133,7 @@ export default function Services() {
           <Reveal delay={0.1}>
             <p className="text-[15px] text-[#3E3E3D] leading-[1.7] max-w-[54ch] lg:pt-12">
               From spatial planning and architectural delivery through to bespoke furniture
-              and creative direction — every service is led from brief to completion with
+              and creative direction. Every service is led from brief to completion with
               precision and care.
             </p>
           </Reveal>
@@ -144,7 +144,7 @@ export default function Services() {
           {services.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.06} className="flex">
               <div
-                className="group flex flex-col w-full p-6 bg-white cursor-default
+                className="group flex flex-col w-full p-[28px] lg:p-6 bg-white cursor-default
                   rounded-[4px]
                   shadow-[0_1px_3px_rgba(20,20,19,0.06),0_4px_14px_rgba(20,20,19,0.07)]
                   hover:shadow-[0_6px_20px_rgba(20,20,19,0.12),0_16px_40px_rgba(20,20,19,0.10)]
@@ -152,7 +152,7 @@ export default function Services() {
                   transition-all duration-300 ease-out"
               >
                 {/* Icon + number */}
-                <div className="flex items-start justify-between mb-6">
+                <div className="flex items-start justify-between mb-[28px] lg:mb-6">
                   <span className="text-[#141413]/25 group-hover:text-[#374D55] transition-colors duration-300">
                     <s.Icon />
                   </span>
