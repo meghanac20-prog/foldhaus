@@ -9,7 +9,7 @@ import ProjectGallery from '@/components/project/ProjectGallery'
 import PhotoPlaceholder from '@/components/project/PhotoPlaceholder'
 import ProjectProgress from '@/components/project/ProjectProgress'
 
-// Only the projects in lib/data/projects.ts exist; any other slug is a 404.
+// Only the projects in lib/data/projects.json exist; any other slug is a 404.
 export const dynamicParams = false
 
 export function generateStaticParams() {
@@ -30,7 +30,7 @@ export async function generateMetadata(
   }
 }
 
-// Shown until the real copy is added to the project in lib/data/projects.ts
+// Shown until the real copy is added to the project (on the /admin page)
 const WHY_PLACEHOLDER = ['Coming soon.']
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
