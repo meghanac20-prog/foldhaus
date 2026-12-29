@@ -2,7 +2,7 @@
   {
     "slug": "manvith-reddy-residence",
     "folder": 1,
-    "title": "Manvith Reddy's Residence",
+    "title": "Manvith Reddy Residence",
     "category": "Residential",
     "location": "Janwada, Hyderabad",
     "area": "18,000 sq ft built-up · 1 acre site",
@@ -32,7 +32,10 @@
       "A 2,000 sq ft interior renovation of a marketing office in Madhapur, Hyderabad.",
       "A chic office space for a team that is constantly expanding."
     ],
-    "progress": 100
+    "progress": 100,
+    "why": [
+      "cuz i got paid"
+    ]
   },
   {
     "slug": "clarion-organic",
