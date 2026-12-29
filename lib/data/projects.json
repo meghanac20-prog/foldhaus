@@ -1,0 +1,139 @@
+[
+  {
+    "slug": "manvith-reddy-residence",
+    "folder": 1,
+    "title": "Manvith Reddy Residence",
+    "category": "Residential",
+    "location": "Janwada, Hyderabad",
+    "area": "18,000 sq ft built-up · 1 acre site",
+    "summary": "An 18,000 sq ft family residence on a one-acre site in Janwada, Hyderabad, with a volleyball court, an outhouse and a party lawn.",
+    "what": [
+      "A family residence in Janwada, Hyderabad, with 18,000 sq ft built up on a one-acre site.",
+      "A home for a family of seven, along with a volleyball court, an outhouse and a party lawn."
+    ],
+    "why": [
+      "The client, Mr Manvith Reddy, is a childhood friend. He came to me for help finding a good architecture studio to design his large home. At the time I was still working at a firm. After consulting a lot of architects in the city, he asked, “Why don’t you do it?”",
+      "It was a scary decision to take on the project, but there was real comfort in designing a close friend’s home and figuring things out together.",
+      "They wanted a simple layout. Nothing unusual, just very spacious rooms and plenty of natural light.",
+      "Then came the outhouse: the space where the client would spend a lot of time with his friends. We gave it hideout spots for noisy game nights, so they never disturb the main house."
+    ],
+    "progress": 40
+  },
+  {
+    "slug": "notch-marketing-office",
+    "folder": 2,
+    "title": "Notch Marketing Office",
+    "category": "Commercial",
+    "location": "Madhapur, Hyderabad",
+    "area": "2,000 sq ft",
+    "scope": "Interior renovation",
+    "summary": "A 2,000 sq ft interior renovation of a marketing office in Madhapur, Hyderabad.",
+    "what": [
+      "A 2,000 sq ft interior renovation of a marketing office in Madhapur, Hyderabad.",
+      "A chic office space for a team that is constantly expanding."
+    ],
+    "progress": 100
+  },
+  {
+    "slug": "clarion-organic",
+    "folder": 3,
+    "title": "Clarion Organic",
+    "category": "Commercial",
+    "location": "Nellore, Andhra Pradesh",
+    "area": "3,500 sq ft",
+    "summary": "A 3,500 sq ft organic store and juice farm in Nellore selling produce grown on its own farm, the first of its kind in the city.",
+    "what": [
+      "A 3,500 sq ft organic store and juice farm in Nellore, Andhra Pradesh.",
+      "The store sells produce grown on its own farm, the first of its kind in Nellore."
+    ],
+    "progress": 100
+  },
+  {
+    "slug": "ambati-residence",
+    "folder": 4,
+    "title": "Ambati's Residence",
+    "category": "Residential",
+    "location": "Srinagar Colony, Hyderabad",
+    "area": "3,800 sq ft",
+    "scope": "Interior turnkey",
+    "summary": "A 3,800 sq ft 4BHK flat in Srinagar Colony, Hyderabad, with contemporary interiors and a touch of Indian accents.",
+    "what": [
+      "A 3,800 sq ft 4BHK flat in Srinagar Colony, Hyderabad, done as an interior turnkey project.",
+      "A home for a family of four that is contemporary, with a touch of Indian accents."
+    ],
+    "progress": 90
+  },
+  {
+    "slug": "gynaecology-gastro-clinic",
+    "folder": 5,
+    "title": "Gynaecology and Gastro Clinic",
+    "category": "Healthcare",
+    "location": "Kokapet, Hyderabad",
+    "scope": "Interior styling",
+    "summary": "Interior styling for a gynaecology and gastroenterology clinic run by a doctor couple in Kokapet, Hyderabad.",
+    "what": [
+      "Interior styling for a gynaecology and gastroenterology clinic.",
+      "A clinic for a doctor couple."
+    ],
+    "progress": 100
+  },
+  {
+    "slug": "the-dental-clinic",
+    "folder": 6,
+    "title": "Dental Clinic",
+    "category": "Healthcare",
+    "location": "Sainikpuri, Hyderabad",
+    "area": "1,400 sq ft",
+    "scope": "Interior turnkey",
+    "summary": "A 1,400 sq ft interior turnkey dental clinic in Sainikpuri, Hyderabad.",
+    "what": [
+      "A 1,400 sq ft dental clinic in Sainikpuri, done as an interior turnkey project."
+    ],
+    "progress": 10
+  },
+  {
+    "slug": "rajasekhar-home",
+    "folder": 7,
+    "title": "Rajasekhar's Home",
+    "category": "Residential",
+    "location": "Ananthapur, Andhra Pradesh",
+    "area": "1,500 sq ft",
+    "scope": "Interior turnkey",
+    "summary": "A 1,500 sq ft 3BHK flat in Ananthapur designed for a family of four.",
+    "what": [
+      "A 1,500 sq ft 3BHK flat in Ananthapur, done as an interior turnkey project.",
+      "A flat for a family of four."
+    ],
+    "progress": 20
+  },
+  {
+    "slug": "surya-residence",
+    "folder": 8,
+    "title": "Surya's Residence",
+    "category": "Residential",
+    "location": "Manikonda, Hyderabad",
+    "area": "1,800 sq ft",
+    "scope": "Interior turnkey",
+    "summary": "A 1,800 sq ft 3BHK flat in Manikonda, Hyderabad, for a young adult whose family visits occasionally.",
+    "what": [
+      "A 1,800 sq ft 3BHK flat in Manikonda, done as an interior turnkey project.",
+      "A flat for a young adult, with family that visits occasionally."
+    ],
+    "progress": 100
+  },
+  {
+    "slug": "ram-gade-residence",
+    "folder": 9,
+    "title": "Ram Gade's Residence",
+    "category": "Residential",
+    "location": "BNR Hills, Hyderabad",
+    "area": "2,000 sq ft",
+    "scope": "Interior turnkey",
+    "summary": "A 2,000 sq ft 3BHK flat in BNR Hills, Hyderabad, designed for an elderly couple.",
+    "what": [
+      "A 2,000 sq ft 3BHK flat in BNR Hills, done as an interior turnkey project.",
+      "A flat for an elderly couple."
+    ],
+    "progress": 100
+  }
+]

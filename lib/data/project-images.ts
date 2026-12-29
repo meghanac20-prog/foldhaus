@@ -1,7 +1,7 @@
 import type { GalleryImage, ImageKind, Project } from '@/lib/types'
 import photoManifest from './project-photos.json'
 
-/** Written by `npm run photos` (scripts/photos.mjs). Don't edit by hand. */
+/** Written by the /admin page and by `npm run photos` (scripts/photos.mjs). */
 interface ProcessedItem {
   type?: 'video'
   src: string
@@ -9,12 +9,11 @@ interface ProcessedItem {
   caption?: string
   kind?: ImageKind
 }
-const processed = photoManifest as Record<string, ProcessedItem[]>
+const processed = photoManifest as unknown as Record<string, ProcessedItem[]>
 
 /**
  * Every photo and video of a project in display order.
- * Files processed with `npm run photos` win; otherwise `heroImage` + `gallery`
- * from lib/data/projects.ts are used.
+ * The list in project-photos.json wins; otherwise `heroImage` + `gallery` are used.
  */
 export function getProjectImages(project: Project): GalleryImage[] {
   const local = processed[project.slug]

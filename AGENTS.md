@@ -2,9 +2,9 @@
 
 ## Architecture
 
-This is a **single-page website** with one exception: project detail pages.
+This is a **single-page website** with two exceptions: project detail pages and the private `/admin` page.
 All home-page content lives in `app/(site)/page.tsx` as a stack of section
-components. Each project in `lib/data/projects.ts` also gets its own page at
+components. Each project in `lib/data/projects.json` also gets its own page at
 `/projects/[slug]` (`app/(site)/projects/[slug]/page.tsx`).
 
 ## Rules
@@ -14,6 +14,8 @@ components. Each project in `lib/data/projects.ts` also gets its own page at
 - The only routing links allowed are to `/projects/<slug>` (project tiles, "Next project")
 - Navigation to home-page sections uses anchor links written as `href="/#section-id"`,
   so they work from project pages too. `SmoothScroll` intercepts them on the home page.
+
+- `/admin` (`app/admin/`) is the private editor. Never link to it from the site
 
 ### 2. All new features = new sections
 - Every new content block must be a self-contained component in `components/sections/`
@@ -66,22 +68,29 @@ components/
   layout/     ← Navbar, Footer
   motion/     ← Reveal, SmoothScroll
   project/    ← ProjectGallery (project-page gallery + full-screen viewer)
+  admin/      ← the private /admin editor
 lib/
-  data/       ← projects.ts, studio.ts (edit content here)
+  admin/      ← server side of /admin: login, GitHub, publishing
+  data/       ← projects.json, project-photos.json, studio.ts (content)
   hooks/      ← useScrollTypewriter
 ```
 
 ### 8. Editing content
-- **Project images & text** → `lib/data/projects.ts`
-  - Home-page tile uses the first photo, `title`, `location`
+- **Project images & text** → the `/admin` page, or `lib/data/projects.json` by hand
+  - Array order = order on the home page. Home-page tile uses the first photo, `title`, `location`
   - Project page: `what` / `why` / `how` (arrays of paragraphs) + all photos
   - Progress bar above the project name: `progress` (0–100); 100 shows the "Project completed" style; leave it out to hide the bar
-- **Project photos & videos** → one folder per project in `/photos` (not committed), named
-  `project N …` (matches `order: N`) or the project slug, then run `npm run photos`.
-  Photos become WebP, videos are compressed to 1280px MP4 with a poster frame (needs the
-  optional `ffmpeg-static` package). Output goes to `public/projects/<slug>/` and the list to
-  `lib/data/project-photos.json` (commit both). Cover = the project's `coverPhoto` file, or a
-  file with `cover` in its name; videos follow the cover. See `scripts/photos.mjs`.
+- **/admin** publishes by committing `projects.json`, `project-photos.json` and photos to the branch
+  the deployment was built from (`main` on the live site, `dev` on the preview); Vercel then rebuilds.
+  - Needs `ADMIN_PASSWORD` and `GITHUB_TOKEN` (fine-grained, this repo, Contents read/write) in Vercel.
+    The repository is public: never write either of them in a file
+  - Because it commits to `main`, always merge `main` into `dev` before starting new work
+- **Project videos, or many photos at once** → one folder per project in `/photos` (not committed), named
+  `project N …` (matches `folder: N`) or the project slug, then `npm run photos`. Videos are compressed to
+  1280px MP4 with a poster frame (needs the optional `ffmpeg-static` package). It only adds files that were
+  never added before (remembered in `scripts/photos-imported.json`) and keeps the order set on `/admin`.
+  Commit `public/projects/`, `project-photos.json` and `photos-imported.json`. See `scripts/photos.mjs`.
+- **Fonts** → `app/fonts.css` + `public/fonts/` (self-hosted, so builds don't depend on Google)
 - **Studio/founder info** → `lib/data/studio.ts`
 - **Hero images** → `components/sections/Hero.tsx` → `SLIDES` array
 - **Testimonials** → `components/sections/Testimonials.tsx` → `testimonials` array

@@ -35,9 +35,6 @@ export interface Project {
   progress?: number
   client?: string
   photographer?: string
-  /** File name (in the project's /photos folder) to use as the cover when running
-   *  `npm run photos`, e.g. 'A7_08651-Edit.jpg'. Without it, the first file by name is used. */
-  coverPhoto?: string
   /** Cover photo: the home-page tile and the first image on the project page.
    *  Leave out until photos are ready — a "Photographs coming soon" box shows instead. */
   heroImage?: string
@@ -50,7 +47,7 @@ export interface Project {
    *  Leave out to show a placeholder. */
   why?: string[]
   /** Project page — HOW?: design approach, challenges and solutions.
-   *  Leave out to show a placeholder. */
+   *  Leave out to show only the heading. */
   how?: string[]
   /** Shown after heroImage on the project page, in this order. */
   gallery: GalleryImage[]

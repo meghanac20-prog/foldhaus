@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { montserrat, cormorant } from './fonts'
+import { preload } from 'react-dom'
+import './fonts.css'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -21,9 +22,15 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 }
 
+// Fonts used above the fold; the rest load on demand (see fonts.css)
+const PRELOAD_FONTS = ['montserrat-latin', 'cormorant-latin', 'cormorant-italic-latin']
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  for (const name of PRELOAD_FONTS) {
+    preload(`/fonts/${name}.woff2`, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' })
+  }
   return (
-    <html lang="en" className={`${montserrat.variable} ${cormorant.variable}`}>
+    <html lang="en" className="site-fonts">
       <body>{children}</body>
     </html>
   )
