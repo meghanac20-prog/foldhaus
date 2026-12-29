@@ -9,7 +9,7 @@ type Status = 'idle' | 'loading' | 'success' | 'error'
 // Enquiries are emailed via Web3Forms to the address this key was created for.
 // The key is public by design — it can only ever send to that one address.
 // To change the recipient, create a new key at web3forms.com and replace it here.
-const WEB3FORMS_ACCESS_KEY = '7c7601e9-3bc7-4f64-8b86-16e5bba594d2'
+const WEB3FORMS_ACCESS_KEY = '7fc0df19-30d8-4d00-84ef-e7e7c4f26042'
 
 // Fallback contact shown if sending fails
 const STUDIO_PHONE = '+916302216373'
