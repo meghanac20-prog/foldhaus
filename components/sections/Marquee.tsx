@@ -15,21 +15,26 @@ export default function Marquee() {
   return (
     <div className="border-t border-b border-[#141413] overflow-hidden bg-[#F7F7F7]">
       <div
-        className="flex gap-16 py-[22px] whitespace-nowrap"
+        className="marquee-track flex gap-16 py-[22px] whitespace-nowrap"
         style={{
-          animation: 'marquee 40s linear infinite',
           fontFamily: 'var(--font-display)',
           fontSize: '28px',
           fontWeight: 300,
           letterSpacing: '-0.01em',
         }}
       >
-        {row}{row}{row}
+        {row}{row}{row}{row}
       </div>
       <style>{`
+        /* Moves by exactly one row of words (a quarter of the track, counting the 4rem gaps),
+           so it loops without a jump and the speed doesn't depend on the screen width. */
         @keyframes marquee {
           from { transform: translateX(0); }
-          to   { transform: translateX(-33.333%); }
+          to   { transform: translateX(calc((-100% - 4rem) / 4)); }
+        }
+        .marquee-track { width: max-content; animation: marquee 120s linear infinite; }
+        @media (max-width: 1023.98px) {
+          .marquee-track { animation-duration: 30s; }
         }
         @media (prefers-reduced-motion: reduce) {
           .marquee-track { animation: none; }
