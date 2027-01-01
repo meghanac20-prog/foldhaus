@@ -3,7 +3,7 @@ export function cn(...classes: (string | undefined | null | false)[]): string {
 }
 
 /**
- * Phone number check shared by the contact form and the /api/contact route.
+ * Phone number check for the contact form.
  * Allows digits, spaces, brackets, dashes and an optional leading "+",
  * and requires 7–15 actual digits (15 is the international maximum).
  */
